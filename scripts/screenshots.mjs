@@ -18,7 +18,7 @@ const browser = await puppeteer.launch({
 })
 
 const page = await browser.newPage()
-await page.setViewport({ width: 430, height: 932, deviceScaleFactor: 2 })
+await page.setViewport({ width: 408, height: 932, deviceScaleFactor: 2 })
 
 async function shot(name, path, { wait = 900, before } = {}) {
   await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle0' })
@@ -88,7 +88,7 @@ await shot('07-checkin', '/session/s-seed-1/checkin', {
 // 8) 라이브 세션: 녹음 동의 상태가 저장되어 '녹음 중' 화면
 await shot('08-live', '/session/s-seed-1/live', { wait: 1500 })
 
-await shot('09-retro', '/session/s-seed-2/review')
+await shot('09-retro', '/session/s-seed-2/review', { wait: 4500 }) // AI 생성 시뮬레이션(3s) 대기
 await shot('10-points', '/points')
 await shot('11-sessions', '/sessions')
 await shot('12-notifications', '/notifications')

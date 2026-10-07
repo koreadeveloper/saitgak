@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>2026 인공지능융합대학 메이커톤 학술제 — 1차 기획안 · Link15</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --blue: #0e54fd;
+    --blue-dark: #0b3ec2;
+    --ink: #172033;
+    --sub: #5b6472;
+    --line: #dde3ec;
+    --bg-soft: #f4f7fd;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.62;
+    letter-spacing: -0.01em;
+  }
+  .page { padding: 4mm 2mm; }
+
+  /* ---------- header ---------- */
+  .doc-head {
+    border-bottom: 2.5px solid var(--blue);
+    padding-bottom: 5mm;
+    margin-bottom: 8mm;
+  }
+  .doc-head .event { font-size: 9pt; font-weight: 600; color: var(--sub); }
+  .doc-head .title { font-size: 20pt; font-weight: 800; margin-top: 1mm; }
+  .doc-head .title b { color: var(--blue); }
+
+  /* ---------- section titles ---------- */
+  h1.sec {
+    font-size: 14.5pt; font-weight: 800;
+    margin: 9mm 0 3.5mm;
+    padding: 2.2mm 4mm;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--blue) 4mm, var(--bg-soft) 4mm, var(--bg-soft) 100%);
+    border-radius: 1.5mm;
+    break-after: avoid;
+  }
+  h2.sub {
+    font-size: 11.5pt; font-weight: 800;
+    margin: 6mm 0 2.5mm;
+    break-after: avoid;
+  }
+  h2.sub .no { color: var(--blue); margin-right: 1.5mm; }
+  p { margin: 1.5mm 0; }
+  .lead { color: var(--sub); }
+  ul, ol { margin: 1.5mm 0 1.5mm 5mm; }
+  li { margin: 0.8mm 0; }
+  b.k { color: var(--blue-dark); }
+  .keep { break-inside: avoid; }
+
+  /* ---------- callout ---------- */
+  .callout {
+    background: var(--bg-soft);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 2mm 2mm 0;
+    padding: 3mm 4mm;
+    margin: 3mm 0;
+    font-size: 10pt;
+  }
+  .callout.warn { border-left-color: #d97706; background: #fef9ec; }
+
+  /* ---------- tables ---------- */
+  table {
+    width: 100%; border-collapse: collapse;
+    margin: 2.5mm 0; font-size: 9.5pt;
+    break-inside: avoid;
+  }
+  th {
+    background: #eef3fe; color: var(--blue-dark);
+    font-weight: 700; text-align: left;
+  }
+  th, td { border: 1px solid var(--line); padding: 2mm 2.8mm; vertical-align: top; }
+  td.c, th.c { text-align: center; }
+  tr td:first-child { font-weight: 600; white-space: nowrap; }
+  table.plain tr td:first-child { font-weight: 400; white-space: normal; }
+
+  /* ---------- flow ---------- */
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1.6mm;
+    margin: 3mm 0; font-size: 8.8pt; font-weight: 600;
+  }
+  .flow .step {
+    background: #fff; border: 1.4px solid var(--blue);
+    color: var(--blue-dark); border-radius: 999px;
+    padding: 1.6mm 3.2mm;
+  }
+  .flow .arr { color: var(--blue); font-weight: 800; }
+
+  /* ---------- system diagram ---------- */
+  .sys {
+    display: grid; grid-template-columns: 1fr 22mm 1fr 22mm 1fr;
+    align-items: stretch; gap: 0; margin: 3mm 0;
+  }
+  .sys .node {
+    border: 1.4px solid var(--line); border-radius: 2.5mm;
+    padding: 3mm 3.5mm; background: #fff;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .sys .node .t { font-weight: 800; font-size: 9.5pt; color: var(--blue-dark); }
+  .sys .node .d { font-size: 8.5pt; color: var(--sub); margin-top: 1mm; line-height: 1.45; }
+  .sys .link {
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue); font-size: 14pt; font-weight: 800;
+  }
+  .sys-note { font-size: 8.8pt; color: var(--sub); margin-top: 1mm; }
+
+  /* ---------- figures ---------- */
+  .figrow {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5mm; margin: 3.5mm 0;
+    break-inside: avoid;
+  }
+  figure { text-align: center; }
+  figure .phone {
+    border: 1px solid var(--line); border-radius: 3mm;
+    padding: 2mm; background: #fff;
+    box-shadow: 0 1mm 3mm rgba(23,32,51,.07);
+    display: inline-block;
+  }
+  figure img { width: 58mm; display: block; border-radius: 2mm; }
+  figcaption { font-size: 8.8pt; color: var(--sub); margin-top: 1.8mm; line-height: 1.4; }
+  figcaption b { color: var(--ink); }
+
+  .footnote { font-size: 8.5pt; color: var(--sub); margin-top: 2mm; }
+  .refs { font-size: 8.8pt; color: var(--sub); }
+  .refs li { margin: 1mm 0; }
+
+  @media print {
+    .page { padding: 0; }
+    h1.sec { break-before: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-head">
+    <div class="event">2026 인공지능융합대학 메이커톤 학술제 · 1차 기획안</div>
+    <div class="title"><b>Link15</b> — 15분의 연결, 몰입에서 실행까지</div>
+  </div>
+
+  <!-- ==================== 1 ==================== -->
+  <h1 class="sec">1. 아이디어 명칭</h1>
+  <p><b>Link15 — 15분의 연결, 몰입에서 실행까지</b></p>
+  <p class="lead">필요한 경험을 가진 학생과 만나 대화에 몰입하고, 받은 피드백을 실행으로 연결하는 캠퍼스 도움 교환 플랫폼</p>
+
+  <!-- ==================== 2 ==================== -->
+  <h1 class="sec">2. 개요</h1>
+  <p>Link15는 필요한 경험을 가진 학생과 15분간 만나 도움을 받고, 대화에 집중한 뒤 피드백을 실행 계획으로 남기는 서비스다. 요청자는 필요한 도움과 가능한 시간, 선택형 리워드를 등록하고, 제공자는 활동 범위와 보상을 확인한 뒤 참여한다. 매칭은 상대를 찾는 과정을, 리워드는 제공자의 참여 동기를, AI 회고는 내용 정리와 다음 행동 선택을 지원한다.</p>
+  <p>양쪽이 사전에 개별 동의하고 현장에서 시작을 확인하면, 지정된 Link Spot에서 발표·피드백 활동 구간을 녹음한다. 인사와 자유로운 마무리는 기록하지 않는다. 참여자는 메모 부담을 줄이고 대화에 집중한다. 종료 후 AI는 핵심 피드백, 합의 후보, 미해결 질문을 정리하고 별도의 행동 후보를 제안한다. 사용자는 근거를 확인·수정하고 필요한 행동을 직접 선택한다.</p>
+  <p>핵심 가치는 <b class="k">필요한 사람과의 연결 → 대화 중 몰입 → 대화 이후 실행</b>이다. 리워드는 도움 제공자의 참여 동기를 보완하며, AI 회고는 짧은 만남에서 얻은 내용을 실제 학습과 행동으로 이어주는 역할을 한다.</p>
+  <div class="callout"><b>서비스 가설</b> · 요청에 맞는 상대와 보상을 명확히 하고, 대화를 회고·실행으로 연결하면 실제 만남의 유용성과 반복 참여가 높아질 것이다. 효과와 지불 의사는 시범 운영으로 검증한다.</div>
+
+  <!-- ==================== 3 ==================== -->
+  <h1 class="sec">3. 제안 배경</h1>
+
+  <h2 class="sub"><span class="no">3-1.</span>짧지만 구체적인 도움을 구하기 어려운 상황</h2>
+  <p>학생에게는 발표를 들어줄 사람, 특정 수업·활동을 경험한 사람, 외국어를 함께 연습할 사람이 필요한 순간이 있다. 게시글을 올리거나 지인에게 질문하는 방법은 가능하지만, 요청에 맞는 상대와 시간·장소를 정하고 실제로 만나는 과정은 별도로 조율해야 한다.</p>
+
+  <h2 class="sub"><span class="no">3-2.</span>도움 제공의 동기와 대화 이후의 연결 부족</h2>
+  <p>제공자는 자신의 시간을 사용하므로 참여 목적이나 보상이 필요하다. 또한 만남 중 메모에 집중하면 대화를 따라가기 어려울 수 있고, 기록하지 않으면 이후에 조언을 정확히 기억하거나 실행하기 어렵다는 문제가 발생할 수 있다. 이는 사용자 조사로 검증할 문제 가설이다.</p>
+
+  <h2 class="sub"><span class="no">3-3.</span>초기 활용 분야와 사용 빈도</h2>
+  <p>초기 대상은 한 대학의 발표 피드백 프로그램 참여자다. 정해진 장소와 시간대에서 3분 발표에 대한 청중 관점의 피드백을 나누는 사례에 집중한다. 전문 평가나 성적 향상을 보장하지 않는다. 포트폴리오 검토와 언어 연습은 초기 검증 이후 확장 분야로 둔다. 사용 빈도는 일일 접속보다 발표 준비·학습 점검 시점의 재사용을 목표로 한다.</p>
+
+  <table>
+    <tr><th style="width:18%">구분</th><th>내용</th></tr>
+    <tr><td>사용 전</td><td>상대를 찾고 시간을 조율하며, 대화 중 메모하고 끝난 뒤 할 일을 다시 정리한다.</td></tr>
+    <tr><td>사용 후</td><td>목적이 맞는 상대와 만나 대화에 집중하고, 근거가 연결된 회고에서 실행할 일을 선택한다.</td></tr>
+  </table>
+
+  <!-- ==================== 4 ==================== -->
+  <h1 class="sec">4. 세부 내용</h1>
+
+  <h2 class="sub"><span class="no">4-1.</span>서비스 운영 범위</h2>
+  <p>학교 이메일 또는 프로그램 참가 명단으로 참여 자격을 확인하고, 같은 캠퍼스의 지정된 공용 공간에서 1:1 만남을 운영한다. 15분은 대화 시간이며 전후 이동·대기 시간을 별도로 확보한다. 양쪽 동의 시 연장할 수 있으나 추가 보상은 사전 합의 없이 발생하지 않는다. 학교 인증은 참여 자격의 확인이며 도움 제공 역량의 보증이 아니다.</p>
+  <p>초기에는 상시 실시간 매칭보다 예약된 시간대에 참가자를 모아 매칭 가능성을 높인다. 제공 가능한 도움을 반드시 등록하도록 강제하지 않으며, 도움받기와 도움주기를 각각 선택할 수 있다.</p>
+  <table>
+    <tr><th style="width:15%">구분</th><th style="width:33%">요청 예시</th><th>완료 기준·적용 범위</th></tr>
+    <tr><td>초기 시연</td><td>3분 발표를 듣고 이해가 어려운 부분을 알려주세요.</td><td>청중 관점의 발표 청취와 구체적인 개선 의견 전달</td></tr>
+    <tr><td>이후 확장</td><td>포트폴리오 첫 페이지를 봐주세요.</td><td>해당 페이지의 전달력 검토. 제공자 경험 기준 별도 검증</td></tr>
+    <tr><td>이후 확장</td><td>영어 자기소개를 함께 연습해 주세요.</td><td>말하기 연습과 피드백. 언어 수준·양방향 교환 별도 검증</td></tr>
+  </table>
+  <p>제공자는 가능한 도움·관련 경험·제공하지 않는 범위를 등록한다. 자기 서술과 확인된 경험을 구분하고, 초기 제공자는 사전 모집해 활동 범위를 안내한다. 과제 대행·시험 부정행위 요청은 제외하며 합의한 시간과 활동의 제공을 완료 기준으로 삼는다.</p>
+
+  <h2 class="sub"><span class="no">4-2.</span>핵심 기능</h2>
+  <table class="plain">
+    <tr><th style="width:22%">기능</th><th>실행 방식</th><th class="c" style="width:14%">구현 상태</th></tr>
+    <tr><td>구체적인 요청 작성</td><td>AI가 넓은 요청을 15분에 가능한 활동으로 정리하고 사용자가 확인한다. 시간·장소·언어·보상 조건을 함께 저장한다.</td><td class="c">화면 구현<br/>(AI 연동 예정)</td></tr>
+    <tr><td>적합한 상대 추천</td><td>시간·자격·차단·언어 조건을 먼저 확인한 뒤 요청과 경험의 의미를 비교한다. 후보와 연결 이유를 보여주며, 적합한 후보가 없으면 대기·다른 시간대를 안내한다.</td><td class="c">화면·로직 구현<br/>(추천 엔진 연동 예정)</td></tr>
+    <tr><td>상호 수락과 예약</td><td>제공 가능 범위와 리워드를 양쪽이 확인하면 확정한다. 중복 예약을 막고 응답 만료·취소·재배정을 처리한다.</td><td class="c">구현됨</td></tr>
+    <tr><td>Link Spot 체크인</td><td>QR로 세션에 입장한다. 사전 개별 선택과 현장 시작 확인을 거쳐 녹음을 켠다. 거절한 사람이 누구인지는 별도 표시하지 않는다.</td><td class="c">구현됨</td></tr>
+    <tr><td>대화 회고와 행동 제안</td><td>핵심 피드백·합의 후보·미해결 질문과 별도의 AI 행동 제안을 제공한다. 원문을 확인하고 수정한 뒤 저장한다.</td><td class="c">화면 구현<br/>(STT·요약 연동 예정)</td></tr>
+    <tr><td>보상·후속 연결</td><td>만남 완료 확인 후 리워드를 이전한다. 재연결은 양쪽 동의가 있을 때만 허용한다.</td><td class="c">구현됨(가상)</td></tr>
+  </table>
+
+  <h2 class="sub"><span class="no">4-3.</span>이용 흐름</h2>
+  <div class="flow">
+    <span class="step">학교 인증</span><span class="arr">→</span>
+    <span class="step">요청·리워드 등록</span><span class="arr">→</span>
+    <span class="step">후보 제안·상호 수락</span><span class="arr">→</span>
+    <span class="step">장소·시간 확정</span><span class="arr">→</span>
+    <span class="step">녹음 사전 개별 선택</span><span class="arr">→</span>
+    <span class="step">현장 체크인·시작 확인</span><span class="arr">→</span>
+    <span class="step">15분 대화</span><span class="arr">→</span>
+    <span class="step">만남 완료·보상 처리</span><span class="arr">→</span>
+    <span class="step">회고 검토·행동 선택</span>
+  </div>
+  <p>한쪽이라도 녹음에 동의하지 않으면 녹음 없이 만난다. 동의·거절은 미리 선택되어 있지 않으며 거절이나 중지로 매칭·리워드·평가에 불이익을 주지 않는다. 보상 처리는 회고 생성과 독립적으로 진행한다. 조기 종료·신고는 운영자가 별도 처리한다.</p>
+
+  <h2 class="sub"><span class="no">4-4.</span>핵심 경험: 필기 대신 몰입하고, 종료 후 회고한다</h2>
+  <p>녹음은 참여자가 대화에 집중한 뒤 정보를 확인하고 행동을 결정하도록 돕는다. '인사·목적 확인 → 녹음 시작 → 발표·피드백 → 녹음 종료 → 자유로운 마무리'로 진행하고, 도중에는 녹음 상태·남은 시간·중지 버튼만 표시한다. 양쪽이 원하면 메모 없이 진행하되 개인의 기록 방식은 강제하지 않는다.</p>
+  <table>
+    <tr><th style="width:15%">단계</th><th>처리 내용</th></tr>
+    <tr><td>대화 전</td><td>예상 회고 예시와 녹음 사실을 함께 보여준다. 개별 선택 후 현장에서 시작을 확인한다. 동의 전에는 음성을 수집하지 않는다.</td></tr>
+    <tr><td>대화 중</td><td>발표·피드백 구간만 기록한다. 어느 쪽이든 휴대폰 또는 물리 버튼으로 중지할 수 있고, 재개에는 양쪽 확인을 받는다.</td></tr>
+    <tr><td>대화 후</td><td>첫 화면에는 핵심 피드백 3개 이내, 합의 후보·미해결 질문, 행동 제안을 표시한다. 상세 전사와 근거 구간은 필요할 때 펼쳐본다.</td></tr>
+    <tr><td>검토·실행</td><td>AI 초안을 수정·제외하고 확인 상태를 표시한다. 공동 합의는 양쪽 확인 후 확정하며, 개인 행동과 기한은 해당 사용자가 직접 선택한다.</td></tr>
+  </table>
+
+  <div class="keep">
+  <p><b>회고 결과 예시: 발표 피드백 세션</b> — 아래는 화면과 처리 방식을 설명하기 위한 가상 사례이며, 실제 인식 결과나 실험 성과가 아니다.</p>
+  <table class="plain">
+    <tr><th style="width:24%">구분</th><th>표시 예시</th></tr>
+    <tr><td>대화에서 나온 내용</td><td>"도입에서 발표 목적이 늦게 제시된다"는 의견이 나왔다. [원문 04:12]</td></tr>
+    <tr><td>AI가 추출한 합의 후보</td><td>첫 슬라이드에 핵심 질문을 넣어 수정하기. [원문 11:05 / 확인 전]</td></tr>
+    <tr><td>미해결 질문</td><td>발표 시간이 5분일 때 사례를 몇 개 남길지 결정하지 못했다.</td></tr>
+    <tr><td>AI의 다음 행동 제안</td><td>수정한 도입부를 1분 이내로 말해보고 시간을 측정해 보세요.</td></tr>
+    <tr><td>사용자가 선택한 행동</td><td>도입부 수정 후 연습하기 / 기한은 직접 선택</td></tr>
+  </table>
+  </div>
+
+  <p><b>인식 오류와 생성 오류의 처리.</b> 소음·겹친 말·마이크 거리 때문에 발화가 누락되거나 잘못 인식될 수 있다.[1] 전사 품질이 낮은 구간은 확인 필요로 표시하고, 근거가 부족한 합의나 행동은 생성하지 않는다. 자연스러운 문장으로 빈 내용을 임의 보완하지 않도록 출력 구조와 검증 단계를 둔다.</p>
+  <p>발화자를 확실히 구분하지 못하면 실명 대신 '화자 A/B' 또는 화자 미확인으로 표시한다. AI가 제안한 행동을 실제 대화에서 합의한 내용처럼 쓰지 않는다. 원문 재생·수정·제외 기능을 제공하고 사용자 검토 전에는 'AI 초안' 상태로 유지한다.</p>
+  <p>서비스는 사람의 감정·성격·능력을 음성으로 점수화하지 않는다. 녹음으로 자동 분쟁 판정이나 보상 지급을 결정하지 않는다. 삭제된 구간은 전사·요약·행동 후보 등 관련 파생 기록에서도 제외·재생성하도록 설계하며, 이미 외부로 저장된 자료의 회수는 보장하지 않는다.</p>
+
+  <h2 class="sub"><span class="no">4-5.</span>녹음 부담을 줄이는 선택권과 통제</h2>
+  <p>녹음에 대한 거부감은 정보 유출 우려뿐 아니라 말이 기록된다는 심리적 부담에서도 생길 수 있다. 서비스는 동의율을 높이는 것보다 사용자가 처리 방식을 이해하고 자유롭게 말할 수 있는지를 우선한다. 짧은 핵심 안내와 상세 설명을 나누고, 녹음 직전에 필요한 정보를 제시하는 방식을 적용한다.[5]</p>
+  <table>
+    <tr><th style="width:24%">우려</th><th>적용할 설계</th></tr>
+    <tr><td>상대 앞에서 거절하기 어렵다</td><td>만남 전에 각자 선택한다. 거절 이유를 요구하거나 거절자를 표시하지 않는다. 두 사람 사이에서 상대가 추측하는 것까지 막을 수는 없음을 전제로 설계한다.</td></tr>
+    <tr><td>모든 말이 기록될 것 같다</td><td>발표·피드백 구간만 기록하고 인사·자유로운 마무리는 제외한다. 녹음 전후 상태를 계속 보이게 한다.</td></tr>
+    <tr><td>중지하기 눈치가 보인다</td><td>양쪽 모바일과 테이블의 중지 버튼을 제공한다. 한 사람의 입력만으로 중지하고, 중지 이후 음성 버퍼도 수집하지 않는다.</td></tr>
+    <tr><td>학교나 다른 사람이 볼 것 같다</td><td>대학에는 운영·집계 통계만 제공한다. 참여자 자료와 운영자 접근 권한을 분리하고 원음 다운로드·외부 공유 링크는 초기 제공하지 않는다.</td></tr>
+    <tr><td>하지 않은 말이 내 의견이 된다</td><td>합의 후보와 AI 행동 제안을 구분한다. 수정·제외·확인 상태를 제공하고 타인의 의견이나 할 일을 자동 확정하지 않는다.</td></tr>
+  </table>
+
+  <h2 class="sub"><span class="no">4-6.</span>열람·보관·삭제 정책</h2>
+  <p>원음·전사·AI 초안은 해당 세션 참여자만 회고 검토 기간에 열람하도록 설계한다. 검토용 보관 기간은 사용성 테스트 후 정하고, 실제 서비스 시작 전 정확한 삭제 시점을 동의 화면과 기록 화면에 안내한다. 원본 삭제 전 검토 안내를 제공하며, 삭제 후에는 '원문 재생 불가'를 표시한다.</p>
+  <p>사용자가 확인한 회고와 개인 행동 목록은 원본과 분리해 관리한다. 회고의 보관 기간과 삭제 방법도 별도로 고지한다. 공동 기록의 삭제 요청 시 공유 접근을 우선 중지하고 관련 원본·파생 기록을 처리한다. 이미 내려받았거나 다른 장치로 기록된 자료까지 회수·방지할 수 있다고 약속하지 않는다.</p>
+  <p>외부 AI 업체로 전송되는 데이터, 처리 위치, 보관·학습 활용 여부를 도입 전에 확인한다. 원본 음성을 추천 모델 학습에 재사용하지 않는다. 'AI만 본다' 또는 '외부로 나가지 않는다'는 표현은 실제 처리 구조가 확인되지 않으면 사용하지 않는다. 대학의 소수 집단 통계는 숨기거나 합치고, 신고 처리 권한은 일반 운영 권한과 분리한다.</p>
+
+  <h2 class="sub"><span class="no">4-7.</span>예상 시스템 구조도</h2>
+  <div class="sys">
+    <div class="node"><div class="t">참여자 모바일</div><div class="d">요청 · 수락 · 동의<br/>회고 검토 · 행동 선택</div></div>
+    <div class="link">→</div>
+    <div class="node"><div class="t">서비스 서버</div><div class="d">인증 · 예약 · 보상 원장<br/>동의 상태 · 접근 권한</div></div>
+    <div class="link">→</div>
+    <div class="node"><div class="t">분리된 데이터 저장</div><div class="d">프로필 · 세션 · 거래<br/>음성 · 전사 · 회고</div></div>
+
+    <div class="node"><div class="t">Link Spot 기기</div><div class="d">마이크 · 표시등 · 타이머<br/>중지 버튼 · 동의 후 수집</div></div>
+    <div class="link">→</div>
+    <div class="node"><div class="t">AI 처리 작업</div><div class="d">전사 → 근거 연결 요약<br/>별도의 다음 행동 제안</div></div>
+    <div class="link">→</div>
+    <div class="node"><div class="t">사용자 확인 결과</div><div class="d">회고 수정 · 저장<br/>개인 행동 목록</div></div>
+  </div>
+  <p class="sys-note">대학 관리자: 운영 현황·집계 통계만 / 개인 대화 원문 제외</p>
+  <p>요청·경험 분석에는 외부 AI API를 활용하되 예약·차단·보상 상태는 서버의 명시적인 규칙으로 처리한다. 시간과 언어 등 필수 조건을 통과한 후보에 한해서 의미 기반 추천을 적용하고, 추천 이유는 사용자가 등록한 정보에 근거해 작성한다.</p>
+
+  <h2 class="sub"><span class="no">4-8.</span>Link Spot과 IoT 구현 방안</h2>
+  <p>초기 기기는 태블릿 또는 소형 컴퓨터에 마이크·녹음 표시등·타이머·물리적 중지 버튼을 연결하는 구성으로 제안한다. QR은 세션 연결에 사용하고, 네트워크로 상태와 명령을 동기화한다. 정적 QR 스캔만으로 실제 참석을 확정하지 않으며 양쪽 체크인과 종료 확인을 함께 사용한다.</p>
+  <p>기기는 양쪽 동의가 확인된 세션에서만 녹음을 시작한다. 중지·동의 철회 또는 연결 상태를 확인할 수 없는 경우 녹음을 멈추도록 한다. 연결 끊김·전원 종료·버튼 중복 입력에서도 상태가 어긋나지 않는지 테스트한다. 재개 시 새 동의를 확인한다. 기기 장애 시 한 대의 휴대폰을 명시적으로 녹음 장치로 선택할 수 있다.</p>
+  <p>상용 운영에서는 공개된 위치이면서 옆 대화가 섞이지 않도록 간격을 둔 공간을 선정한다. 마이크 위치와 녹음 방식은 실제 장소 테스트로 결정하며, 여러 대화의 동시 녹음은 초기 범위에서 제외한다.</p>
+  <div class="keep">
+  <p><b>기기의 필요성과 검증할 이점.</b> Link Spot은 개인 휴대폰을 내려놓고 대화하면서도 양쪽이 녹음 상태를 확인하고 중지할 수 있는 공용 인터페이스다. 일정한 위치의 마이크와 눈에 보이는 표시·버튼을 통해 진행을 지원한다. 휴대폰 대비 인식률이나 몰입감이 높아진다고 단정하지 않고 같은 환경에서 비교한다.</p>
+  <table>
+    <tr><th style="width:24%">구성 요소</th><th>역할과 완료 조건</th></tr>
+    <tr><td>마이크</td><td>동의한 활동 구간만 수집. 위치와 소음 조건을 현장에서 검증</td></tr>
+    <tr><td>녹음 표시등</td><td>실제 수집 상태와 일치하는 표시. 서버 연결 불명 시 중지 상태 전환</td></tr>
+    <tr><td>타이머</td><td>활동 시간을 안내하며 촉박함을 유발하는 반복 알림은 최소화</td></tr>
+    <tr><td>물리적 중지 버튼</td><td>어느 쪽이든 조작 가능. 입력 시 수집 중단 및 양쪽 화면에 상태 반영</td></tr>
+  </table>
+  <p>휴대폰 녹음과 기기 녹음의 중복 시작을 막고, 활성 녹음 장치는 세션당 한 대로 제한한다. 전송 실패·재시도·삭제 명령에서 이전 파일이 다시 노출되지 않는지 확인한다. 음성 처리는 서버에서 수행하고 장치의 세션 임시 자료는 처리 정책에 맞게 제거한다.</p>
+  </div>
+
+  <h2 class="sub"><span class="no">4-9.</span>프로토타입 UI/UX — 실제 구현 화면</h2>
+  <p>아래는 모바일 웹(PWA) 프로토타입에서 실제로 동작하는 화면이다. 요청·보상, 사전 녹음 선택, 활동 중 통제, 회고·행동 선택의 흐름을 확인할 수 있다. 화면의 인물·이름·수치는 모두 시연용 가상 데이터이며, 실제 서비스의 동의 화면에는 확정된 열람 범위·외부 처리·삭제 시점을 표시한다.</p>
+
+  <div class="figrow">
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/02-home.png" alt="홈 화면" /></div>
+      <figcaption><b>① 서비스 진입 · 홈</b><br/>도움 분야 선택, 예정된 세션 안내,<br/>지금 만날 수 있는 제공자 탐색</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/03-request.png" alt="요청 작성" /></div>
+      <figcaption><b>② 요청 작성 + AI 정리 제안</b><br/>넓은 요청을 15분 활동으로 정리,<br/>분야·시간·Link Spot·가상 보상 선택</figcaption>
+    </figure>
+  </div>
+
+  <div class="figrow">
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/04-match.png" alt="매칭 결과" /></div>
+      <figcaption><b>③ 상대 추천</b><br/>매칭률과 함께 '이런 점에서 딱 맞는 분'이라는<br/>추천 이유를 등록 정보 근거로 표시</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/05-person.png" alt="제공자 프로필" /></div>
+      <figcaption><b>④ 제공자 프로필</b><br/>제공 가능 도움·경험·후기 확인 후<br/>15분 요청 여부 결정</figcaption>
+    </figure>
+  </div>
+
+  <div class="figrow">
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/06-confirmed.png" alt="매칭 확정" /></div>
+      <figcaption><b>⑤ 상호 수락 · 매칭 확정</b><br/>일시·장소·보상을 양쪽이 확인하면 확정,<br/>보상은 완료 전까지 보류(에스크로)</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/07-checkin.png" alt="Link Spot 체크인" /></div>
+      <figcaption><b>⑥ Link Spot 체크인 · 녹음 선택</b><br/>QR 연결 → 양쪽 체크인 → 녹음 동의 각자 선택.<br/>거절해도 만남은 정상 진행</figcaption>
+    </figure>
+  </div>
+
+  <div class="figrow">
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/08-live.png" alt="세션 진행" /></div>
+      <figcaption><b>⑦ 15분 세션 진행</b><br/>양쪽 동의 완료·녹음 중 상태, 남은 시간,<br/>중지 버튼만 표시해 대화 몰입 유지</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/09-retro.png" alt="AI 회고" /></div>
+      <figcaption><b>⑧ AI 회고 · 행동 선택</b><br/>'대화 내용(원문 구간 링크)'과 'AI 행동 제안'을<br/>구분 표시, 사용자가 검토 후 행동 선택</figcaption>
+    </figure>
+  </div>
+
+  <div class="figrow">
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/10-points.png" alt="마일리지" /></div>
+      <figcaption><b>⑨ 가상 리워드 원장</b><br/>충전 → 보류 → 완료 이전 · 취소 복원 기록.<br/>실제 충전금·출금 금액으로 표시하지 않음</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/01-onboarding.png" alt="온보딩" /></div>
+      <figcaption><b>⑩ 온보딩</b><br/>서비스 가치 제안과 시작 진입점</figcaption>
+    </figure>
+  </div>
+
+  <p class="footnote">※ 대화 중에는 참여자가 화면을 계속 보지 않아도 되도록 설계한다. 녹음 중지는 모든 참여자에게 제공하며, 회고 화면에서는 '대화 내용'과 'AI 제안'을 색과 제목으로 구분한다.</p>
+
+  <h2 class="sub"><span class="no">4-10.</span>창의성·독창성과 기존 방식의 차별성</h2>
+  <p>짧은 만남이나 AI 매칭 자체를 최초의 방식으로 주장하지 않는다. Cornell은 구성원 간 15~30분 커피챗과 대화 시작 질문을 제공하고, RandomCoffee는 조직용 연결 서비스를 운영한다.[2][3] Link15는 학생의 구체적인 도움 요청에 대한 보상과 현장 대화의 회고·실행을 하나의 흐름으로 묶는 차별화를 검증한다.</p>
+  <table>
+    <tr><th style="width:22%">비교 대상</th><th style="width:38%">기존 방식으로 가능한 일</th><th>Link15에서 검증할 추가 가치</th></tr>
+    <tr><td>게시판·메신저</td><td>도움 요청과 연락</td><td>요청 범위·보상·일정·상호 수락을 통합</td></tr>
+    <tr><td>교류 매칭 프로그램</td><td>상대 연결과 만남 주선</td><td>목적에 맞는 15분 활동과 제공자 보상</td></tr>
+    <tr><td>녹음·AI 요약 도구</td><td>기록과 요약</td><td>요청 목적을 반영한 회고, 근거 확인, 행동 선택</td></tr>
+  </table>
+
+  <h2 class="sub"><span class="no">4-11.</span>프로토타입 구현 범위</h2>
+  <p>메이커톤 시제품은 모바일 웹(PWA)으로 제작해 요청 → 매칭 → 체크인 → 세션 → 회고 → 보상의 전체 흐름을 구현했다. AI 요청 정리·추천 이유·전사·회고는 정해진 시연 데이터로 동작하며, 실제 AI·백엔드 연동은 다음 단계 과제다.</p>
+  <table>
+    <tr><th style="width:50%">필수 구현 (시제품)</th><th>이후 확장</th></tr>
+    <tr><td>참가자 인증 (데모: 승인된 시연 계정, 실제 인증과 구분 표시)</td><td>여러 학교의 인증·학사 시스템 연동</td></tr>
+    <tr><td>요청·경험 등록, 시간 조건</td><td>대규모 상시 실시간 매칭</td></tr>
+    <tr><td>후보 추천과 이유, 상호 수락·취소</td><td>실제 결제·환불·현금 정산</td></tr>
+    <tr><td>가상 마일리지 충전·보류·이전·취소 복원</td><td>여러 장소·다수 기기 운영</td></tr>
+    <tr><td>QR 체크인, 한 테이블 IoT 상태 연동</td><td>다양한 언어·소음 환경 대응</td></tr>
+    <tr><td>사전 개별 선택·활동 구간 녹음·중지, 근거 연결 회고</td><td>일정 연동과 장기 후속 관리</td></tr>
+    <tr><td>행동 제안 확인·수정·선택, 기록 삭제</td><td>기관별 권한과 운영 자동화 고도화</td></tr>
+    <tr><td>차단·신고 접수, 운영자 수동 대응</td><td></td></tr>
+  </table>
+  <p>메이커톤에서는 실제 금전 이동 없이 가상 리워드 거래를 시연한다. 학교 인증 연동이 불가능한 데모는 승인된 시연 계정으로 대체하고, 실제 인증과 구분해 표시한다. 최종 일정은 대회 일정과 개발 여건 확인 후 확정한다.</p>
+
+  <h2 class="sub"><span class="no">4-12.</span>단계별 실행·검증 계획</h2>
+  <ol>
+    <li>요청자·제공자에게 최근 도움을 구하거나 준 경험, 기록 방법, 실제 비용을 묻는다. 운영자에게 모집·매칭·보고 업무를 확인한다. 조사 결과를 만들기 전에는 문제를 가설로 표시한다.</li>
+    <li>인증·요청·예약·가상 보상 흐름을 구현하고 중복 수락·취소·노쇼 시나리오를 점검한다. <b class="k">— 현재 프로토타입에서 해당 흐름의 화면과 상태 처리를 구현한 상태</b></li>
+    <li>발표 피드백 한 사례에서 녹음·전사·요약·행동을 연결한다. 거절·중지·삭제·기기 장애를 테스트하고 화면 안내와 실제 처리가 일치하는지 확인한다.</li>
+    <li>자발적 참여자 약 12~20명을 모집하는 파일럿을 제안한다. 음성 인식 오류, 회고 수정량, 몰입감과 행동 실행을 평가한다. 소규모 결과를 전체 대학생의 수요로 일반화하지 않는다.</li>
+  </ol>
+  <p>원문과 대조해 합의 오인·근거 없는 내용·수정 시간을 측정한다. 매칭이 맞지 않으면 요청·모집을, 녹음으로 위축되면 구간·통제 방식을, 회고 수정 부담이 크면 요약 구조를 조정한다. 기관 지원 프로그램의 참여를 학생의 자비 결제 의사로 해석하지 않는다. 유료 수요와 제공자 보상 수락은 별도 실험으로 확인한다.</p>
+
+  <!-- ==================== 5 ==================== -->
+  <h1 class="sec">5. 사업화 방안</h1>
+
+  <h2 class="sub"><span class="no">5-1.</span>리워드와 마일리지 구조</h2>
+  <p>요청자는 무료 도움 또는 리워드 요청을 선택한다. 유료 요청에서는 범위와 보상을 제시하고 제공자가 수락한다. 같은 시간에 양쪽의 필요가 정확히 일치하지 않아도 보상을 통해 도움을 교환할 수 있다. 무상 요청을 거절해도 불이익을 주지 않는다.</p>
+  <p>시제품은 가상 마일리지로 충전·보류·완료 이전·취소 복원을 구현한다. 상용 서비스는 요청별 결제를 먼저 검증하고, 반복 거래가 확인되면 충전 지갑을 도입한다. 제공자의 획득 금액은 다른 도움에 재사용하거나 정산받는 방향으로 설계하되, 실제 환산·환불·출금 조건은 결제·정산 사업자와 검토 후 확정한다.</p>
+  <p>구매 잔액, 도움 제공으로 얻은 금액, 무료 프로모션 포인트를 구분한다. 보너스 포인트는 임의의 현금 정산을 허용하지 않는다. 자기 거래·허위 완료·반복 계정 등 부정 이용을 점검한다. 충전·지급 구조에 따라 관련 선불업 규율과 이용자 보호 요건의 적용 검토가 필요하다.[4]</p>
+
+  <h2 class="sub"><span class="no">5-2.</span>매출 구조와 초기 고객</h2>
+  <table>
+    <tr><th style="width:22%">수익원</th><th style="width:44%">구매자와 과금 기준</th><th>도입 순서</th></tr>
+    <tr><td>프로그램 운영 패키지</td><td>대학 학습·교류 담당 부서 / 기간·인원 구간·운영 회차·지원 범위</td><td>초기 유료 파일럿의 주 수익원</td></tr>
+    <tr><td>완료 거래 수수료</td><td>리워드 거래 당사자 / 사전 고지한 거래 수수료</td><td>실제 결제 검증 이후 확대</td></tr>
+    <tr><td>학기 이용 계약</td><td>반복 프로그램 운영 부서 / 합의한 이용 범위</td><td>파일럿 재구매 확인 후</td></tr>
+    <tr><td>IoT·현장 지원</td><td>기기 수량·대여 기간·설치와 회수·인력</td><td>필요한 기관의 선택 옵션</td></tr>
+  </table>
+  <p>초기 주력은 대학의 발표 피드백 프로그램 운영 패키지다. 모집·일정·취소·참여 관리의 수고와 회고 지원의 가치를 검증한다. 기본 세션 회고는 핵심 가치로 포함하고 대화 데이터 판매나 개인 기록 열람을 기관 상품으로 제공하지 않는다. 기관 지원 보상 예산과 Link15 이용료를 구분하며 같은 항목에 중복 과금하지 않는다.</p>
+
+  <h2 class="sub"><span class="no">5-3.</span>단위 경제성과 구매 검증</h2>
+  <p>계산 예시로 요청 보상 5,000원에 제공자 정산 4,500원, 플랫폼 수수료 500원을 가정할 수 있다. 이는 확정 가격이나 수익 예측이 아니며, 수수료에서 결제·정산·음성 처리·운영 비용을 충당할 수 있는지 확인해야 한다. 이용자의 충전금 전체를 플랫폼 매출로 간주하지 않는다.</p>
+  <p>거래당 수수료와 기관 계약 수입을 기준으로 AI·저장·정산 비용, 운영 인력, 현장 지원과 기기 감가를 계산한다. 녹음 길이·처리 횟수·분쟁 처리 시간도 원가에 포함한다. 대학의 유료 재구매와 학생의 자비 거래는 별도로 검증한다. 가상 리워드 수락이나 학교 지원 참여를 실제 지불 의사의 증거로 쓰지 않는다. 확보되지 않은 계약·매출은 제시하지 않는다.</p>
+
+  <h2 class="sub"><span class="no">5-4.</span>확장 방향</h2>
+  <p>한 대학의 예약형 프로그램에서 시작해 검증된 도움 분야와 운영 방식을 다른 대학으로 확대한다. 이후 선후배 멘토링·교환학생 교류·행사 네트워킹으로 적용 범위를 넓힌다. 녹음·회고 정확도와 운영 경제성이 확인된 후 상시 매칭·충전 마일리지·다수 Link Spot 운영을 확장한다.</p>
+
+  <!-- ==================== 6 ==================== -->
+  <h1 class="sec">6. 기대효과</h1>
+
+  <h2 class="sub"><span class="no">6-1.</span>사용자와 기관에 기대하는 변화</h2>
+  <table>
+    <tr><th style="width:18%">대상</th><th style="width:44%">기대효과</th><th>확인할 근거</th></tr>
+    <tr><td>도움 요청자</td><td>필요한 경험을 가진 상대에게 짧고 구체적인 도움을 받음</td><td>목적 적합도, 도움 충족 응답</td></tr>
+    <tr><td>도움 제공자</td><td>기여 범위와 보상을 확인하고 참여하며 자신의 경험을 활용</td><td>보상 수락, 반복 제공 의향·실제 참여</td></tr>
+    <tr><td>양쪽 참여자</td><td>필기 부담을 줄이고 대화에 집중한 뒤 내용을 다시 확인</td><td>몰입감 응답, 회고 이용·수정, 원문 확인</td></tr>
+    <tr><td>학습·교류 참여자</td><td>피드백을 직접 선택한 다음 행동으로 연결</td><td>행동 저장과 후속 실행 응답</td></tr>
+    <tr><td>대학 운영자</td><td>매칭·예약·참여 현황을 관리하고 운영 부담을 줄임</td><td>완료 세션당 운영 시간, 재계약 여부</td></tr>
+  </table>
+  <p>새로운 관계 형성, 학과 간 교류 확대와 학교 적응 지원을 장기적으로 기대한다. 외로움 감소나 학업 성과 향상은 초기 만남 완료만으로 입증하지 않으며 별도의 장기 평가가 필요하다.</p>
+
+  <h2 class="sub"><span class="no">6-2.</span>핵심 성과 지표</h2>
+  <ul>
+    <li><b>매칭 제공률</b>: 신청자 중 실행 가능한 제안을 받은 사람의 비율.</li>
+    <li><b>상호 수락률</b>: 전달된 매칭 제안 중 양쪽이 수락한 비율.</li>
+    <li><b>완료율</b>: 확정 세션 중 양쪽이 만남 완료를 확인한 비율.</li>
+    <li><b>녹음 부담</b>: 안내 이해도, 중지 선택의 편안함, 녹음 때문에 아낀 말 여부. 동의율만으로 판단하지 않는다.</li>
+    <li><b>회고 품질</b>: 근거 없는 요약·합의 오인의 발생, 사용자 수정 시간, 원문 확인 결과.</li>
+    <li><b>행동 연결</b>: 회고 이용자 중 행동을 선택한 비율과 후속 실행 응답. 미응답도 함께 기록한다.</li>
+    <li><b>지속 가능성</b>: 실제 재참여, 제공자 재참여, 거래당 비용, 기관의 유료 전환·재구매.</li>
+  </ul>
+  <p>보상이나 필수 설문 때문에 높아진 지표를 만족도와 혼동하지 않는다. 녹음 이용자와 비이용자의 차이를 볼 때 참여 성향 차이를 고려하며, 기록 기능의 인과 효과를 단정하지 않는다.</p>
+
+  <h2 class="sub"><span class="no">6-3.</span>주요 불확실성과 다음 검증</h2>
+  <p>제공자 부족은 예약형 모집과 보상 실험으로, 녹음 부담은 사전 안내와 선택권으로 검증한다. 낮은 음성 품질은 장소·마이크 테스트와 원문 확인으로 관리한다. 분쟁·노쇼·기기 고장은 운영자 대응과 예외 흐름으로 검증한다. 파일럿 후 실제 결제와 재계약이 확인되는 범위에서 확장한다.</p>
+
+  <div class="keep">
+  <h2 class="sub">참고 자료</h2>
+  <ol class="refs">
+    <li>[1] Google Cloud, Speech-to-Text Best practices. 마이크 위치·겹친 발화 등 음성 인식 제약 참고. https://docs.cloud.google.com/speech-to-text/docs/best-practices</li>
+    <li>[2] Cornell University, Coworker Coffee. 구성원 간 짧은 커피챗 운영 사례 참고. https://hr.cornell.edu/culture/community/coworker-coffee</li>
+    <li>[3] RandomCoffee, Pricing &amp; Plans. 조직용 매칭 서비스의 이용 규모별 과금 사례 참고. https://www.random-coffee.com/pricing-v2/</li>
+    <li>[4] 금융위원회, 선불전자지급수단 관련 제도·등록 안내. 상용 충전 구조 검토 참고. https://www.fsc.go.kr/</li>
+    <li>[5] ICO, What methods can we use to provide privacy information? 단계별·상황별 개인정보 안내 설계 참고. 국내 법령 적합성의 근거로 사용하지 않는다. https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/</li>
+  </ol>
+  <p class="footnote">자료 확인일: 2026.10.07. 유사 사례는 시장 존재의 참고이며 Link15의 수요·효과·수익성을 입증하는 자료로 사용하지 않는다. 본 문서의 화면·인물·수치는 시연용 가상 데이터를 사용한 프로토타입 화면이다.</p>
+  </div>
+
+</div>
+</body>
+</html>
