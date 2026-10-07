@@ -3,6 +3,7 @@ import {
   ChevronRight,
   ClipboardList,
   HeartHandshake,
+  Play,
   RotateCcw,
   Settings,
   Star,
@@ -27,6 +28,7 @@ export default function MyPage() {
     { icon: HeartHandshake, label: '제공한 도움', to: '/sessions' },
     { icon: Bell, label: '알림 설정', to: '/notifications' },
     { icon: Settings, label: '앱 설정', to: '/me' },
+    { icon: Play, label: '시작 화면 다시 보기', to: '/onboarding' },
   ]
 
   return (

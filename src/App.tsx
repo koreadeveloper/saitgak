@@ -29,6 +29,7 @@ export default function App() {
               path="/"
               element={onboarded ? <Navigate to="/home" replace /> : <Onboarding />}
             />
+            <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/home" element={<Home />} />
             <Route path="/request" element={<RequestNew />} />
             <Route path="/match" element={<MatchResults />} />

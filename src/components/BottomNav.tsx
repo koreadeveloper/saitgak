@@ -8,7 +8,7 @@ const TABS = [
   { to: '/me', icon: User, label: 'MY' },
 ]
 
-const HIDDEN = ['/', '/request', '/match', '/person/', '/session/']
+const HIDDEN = ['/', '/onboarding', '/request', '/match', '/person/', '/session/']
 
 export default function BottomNav() {
   const { pathname } = useLocation()
