@@ -46,7 +46,7 @@ export default function Retrospective() {
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center px-8 text-center">
+      <div className="flex min-h-dvh flex-col items-center justify-center px-8 text-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-blue-600 shadow-lg shadow-blue-600/30">
           <Sparkles size={30} className="animate-pulse text-white" />
         </div>
@@ -67,7 +67,7 @@ export default function Retrospective() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50/50">
+    <div className="flex min-h-dvh flex-col bg-gray-50/50">
       <SubHeader title="오늘의 회고" />
 
       <main className="flex-1 px-5 pb-32">
@@ -182,7 +182,7 @@ export default function Retrospective() {
         </section>
       </main>
 
-      <div className="pb-safe fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-4">
+      <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
         <div className="mx-auto max-w-[430px]">
           <button onClick={confirm} className="btn-primary">
             {checked.length > 0

@@ -29,7 +29,7 @@ export default function MatchConfirmed() {
   if (!session || !person) return null
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center overflow-hidden px-6">
+    <div className="relative flex min-h-dvh flex-col items-center overflow-hidden px-6">
       {confetti.map((c, i) => (
         <span
           key={i}

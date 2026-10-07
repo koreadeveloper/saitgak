@@ -21,7 +21,7 @@ export default function MatchResults() {
   const [first, ...rest] = candidates
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50/50">
+    <div className="flex min-h-dvh flex-col bg-gray-50/50">
       <SubHeader title="매칭 결과" onBack={() => nav('/home')} />
 
       <main className="flex-1 px-5 pb-10">

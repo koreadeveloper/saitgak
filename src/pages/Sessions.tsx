@@ -20,7 +20,7 @@ export default function Sessions() {
 
   return (
     <div className="pb-6">
-      <header className="px-5 pt-6">
+      <header className="px-5 pt-[max(1.5rem,env(safe-area-inset-top,0px))]">
         <h1 className="text-xl font-extrabold tracking-tight">매칭 일정</h1>
         <div className="mt-4 flex rounded-2xl bg-gray-100 p-1">
           {(

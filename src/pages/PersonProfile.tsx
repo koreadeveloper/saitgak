@@ -15,7 +15,7 @@ export default function PersonProfile() {
   if (!person) return null
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       <SubHeader
         title=""
         right={
@@ -107,7 +107,7 @@ export default function PersonProfile() {
         </section>
       </main>
 
-      <div className="pb-safe fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-4">
+      <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
         <div className="mx-auto max-w-[430px]">
           <button
             onClick={() => nav(`/match/request/${person.id}`)}

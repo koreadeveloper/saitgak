@@ -35,7 +35,7 @@ export default function CheckIn() {
     session.myCheckIn && session.theirCheckIn && session.recordConsent !== null
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       <SubHeader title="Link Spot 체크인" onBack={() => nav('/sessions')} />
 
       <main className="flex-1 px-5 pb-32">
@@ -134,7 +134,7 @@ export default function CheckIn() {
         </div>
       </main>
 
-      <div className="pb-safe fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-4">
+      <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
         <div className="mx-auto max-w-[430px]">
           <button
             disabled={!ready}

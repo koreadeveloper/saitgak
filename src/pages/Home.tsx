@@ -14,7 +14,7 @@ export default function Home() {
 
   return (
     <div className="pb-6">
-      <header className="flex items-center justify-between px-5 pt-5">
+      <header className="flex items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top,0px))]">
         <span className="text-xl font-extrabold tracking-tight text-blue-600">
           Link15
         </span>

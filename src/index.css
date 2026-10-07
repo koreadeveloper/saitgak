@@ -72,3 +72,8 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+
+body.screen-onboarding {
+  background: linear-gradient(180deg, #0e54fd 0%, #3271fd 35%, #6c9efd 75%, #7caefc 100%);
+}

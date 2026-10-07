@@ -29,7 +29,7 @@ export default function Review() {
 
   if (done) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center px-8 text-center">
+      <div className="flex min-h-dvh flex-col items-center justify-center px-8 text-center">
         <div className="animate-pop-in flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500">
           <Check size={32} className="text-white" strokeWidth={3} />
         </div>
@@ -44,7 +44,7 @@ export default function Review() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       <SubHeader title="리뷰 남기기" />
 
       <main className="flex-1 px-5 pb-32">
@@ -99,7 +99,7 @@ export default function Review() {
         />
       </main>
 
-      <div className="pb-safe fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-4">
+      <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
         <div className="mx-auto max-w-[430px]">
           <button onClick={submit} className="btn-primary">
             리뷰 제출하기

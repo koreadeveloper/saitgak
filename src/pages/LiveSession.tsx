@@ -44,7 +44,7 @@ export default function LiveSession() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center bg-gray-950 px-6 text-white">
+    <div className="flex min-h-dvh flex-col items-center bg-gray-950 px-6 text-white">
       <div className="mt-16 flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[13px] font-semibold">
         {recording ? (
           <>

@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="mx-auto flex min-h-screen w-full max-w-[430px] flex-col bg-white shadow-2xl shadow-gray-300/50">
+      <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-white shadow-2xl shadow-gray-300/50">
         <div className="flex-1">
           <Routes>
             <Route

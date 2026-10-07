@@ -55,7 +55,7 @@ export default function MatchRequest() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       <SubHeader title="매칭 요청하기" />
 
       <main className="flex-1 space-y-6 px-5 pb-32">
@@ -174,7 +174,7 @@ export default function MatchRequest() {
         </section>
       </main>
 
-      <div className="pb-safe fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-4">
+      <div className="fixed inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent px-5 pt-6 pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
         <div className="mx-auto max-w-[430px]">
           <button onClick={send} disabled={!canSend || sending} className="btn-primary">
             {sending ? (

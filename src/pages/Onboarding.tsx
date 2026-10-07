@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../lib/store'
 
@@ -6,14 +7,19 @@ export default function Onboarding() {
   const nav = useNavigate()
   const complete = useApp((s) => s.completeOnboarding)
 
+  useEffect(() => {
+    document.body.classList.add('screen-onboarding')
+    return () => document.body.classList.remove('screen-onboarding')
+  }, [])
+
   const start = () => {
     complete()
     nav('/home')
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[linear-gradient(180deg,#0e54fd_0%,#3271fd_35%,#6c9efd_75%,#7caefc_100%)] text-white">
-      <div className="flex items-center justify-between px-6 pt-6">
+    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-[linear-gradient(180deg,#0e54fd_0%,#3271fd_35%,#6c9efd_75%,#7caefc_100%)] text-white">
+      <div className="flex items-center justify-between px-6 pt-[max(1.5rem,env(safe-area-inset-top,0px))]">
         <span className="text-xl font-extrabold tracking-tight">Link15</span>
 
       </div>
@@ -58,7 +64,7 @@ export default function Onboarding() {
         </div>
       </div>
 
-      <div className="pb-safe px-6 pt-5 pb-10">
+      <div className="px-6 pt-5 pb-[max(2.5rem,env(safe-area-inset-bottom,0px))]">
         <button
           onClick={start}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gray-900 py-4 text-base font-bold text-white shadow-xl transition active:scale-[0.98]"
