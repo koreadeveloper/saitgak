@@ -29,7 +29,7 @@ export default function Onboarding() {
         </p>
       </div>
 
-      <div className="relative mt-2 flex-1">
+      <div className="relative mt-2">
         <img
           src="/images/hero.webp"
           alt="Link15 대화 일러스트"
@@ -38,7 +38,7 @@ export default function Onboarding() {
         />
       </div>
 
-      <div className="pb-safe px-6 pb-8">
+      <div className="pb-safe px-6 pt-5 pb-10">
         <button
           onClick={start}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gray-900 py-4 text-base font-bold text-white shadow-xl transition active:scale-[0.98]"
