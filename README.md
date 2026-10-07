@@ -5,16 +5,16 @@
 캠퍼스 안에서 지금 당장 필요한 도움(발표 피드백, 포트폴리오 리뷰, 언어 연습, 코딩 질문)을 **경험해 본 학생과 15분 대화로 연결**하고, 대화 후에는 **AI 회고**로 다음 행동까지 이어지는 PWA 서비스입니다.
 
 <p>
-  <img src="docs/screenshots/onboarding.png" width="24%" alt="온보딩" />
-  <img src="docs/screenshots/home.png" width="24%" alt="홈" />
-  <img src="docs/screenshots/match.png" width="24%" alt="매칭 결과" />
-  <img src="docs/screenshots/request.png" width="24%" alt="도움 요청" />
+  <img src="docs/screenshots/submission/01-onboarding.png" width="24%" alt="온보딩" />
+  <img src="docs/screenshots/submission/02-home.png" width="24%" alt="홈" />
+  <img src="docs/screenshots/submission/04-match.png" width="24%" alt="매칭 결과" />
+  <img src="docs/screenshots/submission/06-confirmed.png" width="24%" alt="매칭 확정" />
 </p>
 <p>
-  <img src="docs/screenshots/checkin.png" width="24%" alt="Link Spot QR 체크인" />
-  <img src="docs/screenshots/live.png" width="24%" alt="라이브 세션" />
-  <img src="docs/screenshots/retro.png" width="24%" alt="AI 회고" />
-  <img src="docs/screenshots/points.png" width="24%" alt="마일리지" />
+  <img src="docs/screenshots/submission/07-checkin.png" width="24%" alt="Link Spot QR 체크인" />
+  <img src="docs/screenshots/submission/08-live.png" width="24%" alt="라이브 세션" />
+  <img src="docs/screenshots/submission/09-retro.png" width="24%" alt="AI 회고" />
+  <img src="docs/screenshots/submission/10-points.png" width="24%" alt="마일리지" />
 </p>
 
 ## 서비스 흐름
