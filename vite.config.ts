@@ -12,12 +12,12 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'saitgak',
-        short_name: 'saitgak',
-        description: 'saitgak PWA',
+        name: 'Link15',
+        short_name: 'Link15',
+        description: '15분의 연결, 몰입에서 실행까지',
         lang: 'ko',
-        theme_color: '#4f46e5',
-        background_color: '#4f46e5',
+        theme_color: '#2563eb',
+        background_color: '#2563eb',
         display: 'standalone',
         start_url: '/',
         icons: [
@@ -38,6 +38,9 @@ export default defineConfig({
             purpose: 'maskable',
           },
         ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
       },
       devOptions: {
         enabled: true,

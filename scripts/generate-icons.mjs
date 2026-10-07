@@ -27,10 +27,10 @@ const logo = await sharp(SRC, { density: 384 })
   .toBuffer()
 
 await sharp({
-  create: { width: 512, height: 512, channels: 4, background: '#4f46e5' },
+  create: { width: 512, height: 512, channels: 4, background: '#2563eb' },
 })
   .composite([{ input: logo, gravity: 'center' }])
-  .flatten({ background: '#4f46e5' })
+  .flatten({ background: '#2563eb' })
   .png()
   .toFile(`${OUT}pwa-maskable-512.png`)
 
