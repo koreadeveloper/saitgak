@@ -31,7 +31,7 @@ export default function Onboarding() {
 
       <div className="relative mt-2 flex-1">
         <img
-          src="/images/hero.png"
+          src="/images/hero.webp"
           alt="Link15 대화 일러스트"
           className="w-full object-cover [mask-image:linear-gradient(180deg,transparent,black_10%,black_90%,transparent)]"
           draggable={false}
