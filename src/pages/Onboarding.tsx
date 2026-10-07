@@ -45,9 +45,6 @@ export default function Onboarding() {
         >
           지금 매칭 시작하기 <ArrowRight size={18} />
         </button>
-        <p className="mt-4 text-center text-xs text-white/60">
-          연결 → 몰입 → 회고 → 실행
-        </p>
       </div>
     </div>
   )
