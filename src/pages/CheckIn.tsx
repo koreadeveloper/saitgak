@@ -21,13 +21,15 @@ export default function CheckIn() {
   // 기기 스캔 + 상대방 체크인 시뮬레이션
   useEffect(() => {
     if (!session || scanned) return
-    const t1 = setTimeout(() => setScanned(true), 2000)
-    const t2 = setTimeout(() => checkIn(session.id, 'them'), 3500)
-    return () => {
-      clearTimeout(t1)
-      clearTimeout(t2)
-    }
-  }, [session, scanned, checkIn])
+    const t = setTimeout(() => setScanned(true), 2000)
+    return () => clearTimeout(t)
+  }, [session, scanned])
+
+  useEffect(() => {
+    if (!session || session.theirCheckIn) return
+    const t = setTimeout(() => checkIn(session.id, 'them'), 3500)
+    return () => clearTimeout(t)
+  }, [session, checkIn])
 
   if (!session || !person) return null
 

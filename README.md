@@ -1,3 +1,56 @@
+# Link15
+
+> 15분의 대화가 내일을 바꿉니다 — 필요한 사람과, 필요한 순간에
+
+캠퍼스 안에서 지금 당장 필요한 도움(발표 피드백, 포트폴리오 리뷰, 언어 연습, 코딩 질문)을 **경험해 본 학생과 15분 대화로 연결**하고, 대화 후에는 **AI 회고**로 다음 행동까지 이어지는 PWA 서비스입니다.
+
+<p>
+  <img src="docs/screenshots/onboarding.png" width="24%" alt="온보딩" />
+  <img src="docs/screenshots/home.png" width="24%" alt="홈" />
+  <img src="docs/screenshots/match.png" width="24%" alt="매칭 결과" />
+  <img src="docs/screenshots/request.png" width="24%" alt="도움 요청" />
+</p>
+<p>
+  <img src="docs/screenshots/checkin.png" width="24%" alt="Link Spot QR 체크인" />
+  <img src="docs/screenshots/live.png" width="24%" alt="라이브 세션" />
+  <img src="docs/screenshots/retro.png" width="24%" alt="AI 회고" />
+  <img src="docs/screenshots/points.png" width="24%" alt="마일리지" />
+</p>
+
+## 서비스 흐름
+
+```text
+요청 작성 (AI가 15분 활동으로 정리 제안)
+  → 매칭 후보 3명 + 매치율 추천
+  → Link Spot에서 QR 상호 체크인
+  → 15분 대화 (양쪽 동의 시 녹음)
+  → AI 회고 초안 (대화 내용 / 실제 합의 / 미해결 질문 / 다음 행동 제안)
+  → 리뷰 & 마일리지 리워드 정산
+```
+
+## 주요 특징
+
+- **PWA** — 홈 화면 설치, 오프라인 프리캐시, `standalone` 디스플레이
+- **AI 회고 원칙** — 합의 사항과 AI 제안 행동을 명확히 분리, 원문 타임스탬프 근거 제공
+- **에스크로 리워드** — 요청 시 포인트 보류 → 완료 시 이전 → 취소 시 복원
+- 세부 요구사항은 [`docs/PRD.md`](docs/PRD.md) 참고
+
+## 기술 스택
+
+Vite · React 19 · TypeScript · Tailwind CSS v4 · vite-plugin-pwa (Workbox) · Zustand · React Router
+
+## 실행
+
+```bash
+npm install
+npm run dev     # http://localhost:5173
+npm run build   # 프로덕션 빌드 (PWA 서비스워커 포함)
+```
+
+> 현재는 프론트엔드 시연용 데모입니다. 인증·결제·녹음·STT는 목업 상태이며, 상태는 localStorage에 저장됩니다. MY 탭의 "데모 데이터 초기화"로 초기 상태로 돌릴 수 있습니다.
+
+---
+
 # 사잇각 (SAITGAK)
 
 > 남는 시간과 취향 사이, 지금 할 수 있는 가장 알맞은 코스를 찾습니다.
