@@ -15,7 +15,7 @@ export default function Onboarding() {
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-[linear-gradient(180deg,#0e54fd_0%,#3271fd_35%,#6c9efd_75%,#7caefc_100%)] text-white">
       <div className="flex items-center justify-between px-6 pt-6">
         <span className="text-xl font-extrabold tracking-tight">Link15</span>
-        <span className="text-xs font-medium text-white/60">데모</span>
+
       </div>
 
       <div className="px-6 pt-10">
