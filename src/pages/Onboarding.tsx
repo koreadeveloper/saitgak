@@ -36,6 +36,26 @@ export default function Onboarding() {
           className="w-full object-cover [mask-image:linear-gradient(180deg,transparent,black_10%,black_90%,transparent)]"
           draggable={false}
         />
+        <div className="animate-float absolute top-[7%] left-[32%] w-[47%]">
+          <div className="relative rotate-[-7deg] rounded-[20px] bg-white px-4 py-3 text-center shadow-xl shadow-blue-900/20">
+            <p className="text-[14px] leading-snug font-bold text-[#33415e]">
+              발표 피드백
+              <br />
+              가능할까요?
+            </p>
+            <span className="absolute -bottom-1.5 left-[16%] h-4 w-4 rotate-45 rounded-[4px] bg-white" />
+          </div>
+        </div>
+        <div className="animate-float absolute top-[57%] left-[11%] w-[46%] [animation-delay:1.4s]">
+          <div className="relative rotate-[-5deg] rounded-[20px] bg-[#c9fbe8] px-4 py-3 text-center shadow-xl shadow-blue-900/20">
+            <p className="text-[14px] leading-snug font-bold text-[#263343]">
+              좋아요!
+              <br />
+              언제 만날까요?
+            </p>
+            <span className="absolute right-[16%] -bottom-1.5 h-4 w-4 rotate-45 rounded-[4px] bg-[#c9fbe8]" />
+          </div>
+        </div>
       </div>
 
       <div className="pb-safe px-6 pt-5 pb-10">
