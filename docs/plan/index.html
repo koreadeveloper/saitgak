@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>2026 인공지능융합대학 메이커톤 학술제 — 1차 기획안 · Link15</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --blue: #0e54fd;
+    --blue-dark: #0b3ec2;
+    --ink: #172033;
+    --sub: #5b6472;
+    --line: #dde3ec;
+    --bg-soft: #f4f7fd;
+    --mint: #c9fbe8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--ink);
+    font-size: 10.3pt;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+  .page { padding: 4mm 2mm; }
+
+  /* ---------- header ---------- */
+  .doc-head {
+    border-bottom: 2.5px solid var(--blue);
+    padding-bottom: 6mm;
+    margin-bottom: 7mm;
+  }
+  .doc-head .event { font-size: 9pt; font-weight: 600; color: var(--sub); }
+  .doc-head .title { font-size: 21pt; font-weight: 800; margin-top: 1.5mm; letter-spacing: -0.02em; }
+  .doc-head .title b { color: var(--blue); }
+  .doc-head .tag { font-size: 10.5pt; color: var(--sub); margin-top: 1.5mm; }
+
+  /* ---------- section titles ---------- */
+  h1.sec {
+    font-size: 14pt; font-weight: 800;
+    margin: 8mm 0 3.5mm;
+    padding: 2.2mm 4mm;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--blue) 4mm, var(--bg-soft) 4mm, var(--bg-soft) 100%);
+    border-radius: 1.5mm;
+    break-after: avoid;
+  }
+  h2.sub {
+    font-size: 11.3pt; font-weight: 800;
+    margin: 5.5mm 0 2.5mm;
+    break-after: avoid;
+  }
+  h2.sub .no { color: var(--blue); margin-right: 1.5mm; }
+  p { margin: 1.5mm 0; }
+  .lead { color: var(--sub); }
+  ul, ol { margin: 1.5mm 0 1.5mm 5mm; }
+  li { margin: 0.8mm 0; }
+  b.k { color: var(--blue-dark); }
+  .keep { break-inside: avoid; }
+
+  /* ---------- cards / callouts ---------- */
+  .callout {
+    background: var(--bg-soft);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 2mm 2mm 0;
+    padding: 3mm 4mm;
+    margin: 3mm 0;
+    font-size: 10pt;
+  }
+  .evidence {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 2mm 2mm 0;
+    padding: 2.8mm 4mm;
+    margin: 2.5mm 0;
+    font-size: 9pt;
+    background: #fafcff;
+    break-inside: avoid;
+  }
+  .evidence .lbl {
+    display: inline-block;
+    font-size: 8pt; font-weight: 800; color: var(--blue-dark);
+    letter-spacing: 0.02em; margin-bottom: 1mm;
+  }
+  .evidence ul { margin-left: 4.5mm; }
+  .evidence li { margin: 0.5mm 0; }
+  .evidence .src { font-size: 8pt; color: var(--sub); margin-top: 1.5mm; }
+
+  /* numbered background items */
+  .num-item { display: flex; gap: 3.5mm; margin: 3.5mm 0; break-inside: avoid; }
+  .num-item .badge {
+    flex-shrink: 0;
+    width: 7mm; height: 7mm; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    font-size: 10.5pt; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 0.5mm;
+  }
+  .num-item .body { flex: 1; }
+  .num-item .body .t { font-weight: 800; font-size: 10.8pt; margin-bottom: 1mm; }
+
+  /* quote chips */
+  .quotes { display: flex; flex-direction: column; gap: 1.6mm; margin: 2.5mm 0; }
+  .quotes .q {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 999px; padding: 1.8mm 4mm;
+    font-size: 9.3pt; color: var(--ink);
+  }
+  .quotes .q::before { content: "“"; color: var(--blue); font-weight: 800; margin-right: 0.5mm; }
+  .quotes .q::after { content: "”"; color: var(--blue); font-weight: 800; margin-left: 0.5mm; }
+
+  /* ---------- tables ---------- */
+  table {
+    width: 100%; border-collapse: collapse;
+    margin: 2.5mm 0; font-size: 9.4pt;
+    break-inside: avoid;
+  }
+  th {
+    background: #eef3fe; color: var(--blue-dark);
+    font-weight: 700; text-align: left;
+  }
+  th, td { border: 1px solid var(--line); padding: 2mm 2.8mm; vertical-align: top; }
+  td.c, th.c { text-align: center; }
+  tr td:first-child { font-weight: 600; }
+  table.plain tr td:first-child { font-weight: 600; }
+
+  /* ---------- flow ---------- */
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1.6mm;
+    margin: 3mm 0; font-size: 8.8pt; font-weight: 600;
+  }
+  .flow .step {
+    background: #fff; border: 1.4px solid var(--blue);
+    color: var(--blue-dark); border-radius: 999px;
+    padding: 1.6mm 3.2mm;
+  }
+  .flow .arr { color: var(--blue); font-weight: 800; }
+
+  /* step cards (4-1) */
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0; }
+  .steps .card {
+    border: 1px solid var(--line); border-radius: 2.5mm;
+    padding: 3.5mm 4mm; background: #fff;
+    break-inside: avoid;
+  }
+  .steps .card .st {
+    display: inline-block;
+    background: var(--blue); color: #fff;
+    font-size: 8.5pt; font-weight: 800;
+    border-radius: 999px; padding: 0.8mm 2.6mm;
+    margin-bottom: 1.5mm;
+  }
+  .steps .card .t { font-weight: 800; font-size: 10.3pt; margin-bottom: 1mm; }
+  .steps .card ul { margin: 0 0 0 4mm; font-size: 9.2pt; color: var(--ink); }
+  .steps .card li { margin: 0.5mm 0; }
+
+  /* ---------- figures ---------- */
+  .figrow {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm; margin: 3.5mm 0;
+    break-inside: avoid;
+  }
+  figure { text-align: center; }
+  figure .phone {
+    border: 1px solid var(--line); border-radius: 3mm;
+    padding: 1.6mm; background: #fff;
+    box-shadow: 0 1mm 3mm rgba(23,32,51,.07);
+    display: inline-block;
+  }
+  figure img { width: 44mm; display: block; border-radius: 2mm; }
+  figcaption { font-size: 8.6pt; color: var(--sub); margin-top: 1.6mm; line-height: 1.4; }
+  figcaption b { color: var(--ink); }
+
+  /* ---------- system diagram ---------- */
+  .sys {
+    display: flex; flex-wrap: wrap; gap: 2mm; margin: 3mm 0;
+  }
+  .sys .node {
+    flex: 1; min-width: 38mm;
+    border: 1.4px solid var(--line); border-radius: 2.5mm;
+    padding: 3mm 3.5mm; background: #fff;
+  }
+  .sys .node .t { font-weight: 800; font-size: 9.5pt; color: var(--blue-dark); }
+  .sys .node .d { font-size: 8.5pt; color: var(--sub); margin-top: 1mm; line-height: 1.45; }
+
+  .timeline { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; margin: 3mm 0; }
+  .timeline .ph {
+    border-top: 3px solid var(--blue); background: var(--bg-soft);
+    border-radius: 0 0 2mm 2mm; padding: 2.8mm 3.5mm;
+    font-size: 9.2pt; break-inside: avoid;
+  }
+  .timeline .ph .t { font-weight: 800; color: var(--blue-dark); margin-bottom: 1mm; }
+
+  .footnote { font-size: 8.5pt; color: var(--sub); margin-top: 2mm; }
+  .demo-link {
+    display: inline-block; background: var(--ink); color: #fff;
+    border-radius: 999px; padding: 1.2mm 4mm;
+    font-size: 9pt; font-weight: 700; margin: 1mm 0;
+  }
+
+  @page { size: A4; margin: 14mm 15mm; }
+  @media print {
+    .page { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-head">
+    <div class="event">2026 인공지능융합대학 메이커톤 학술제 · 1차 기획안</div>
+    <div class="title"><b>Link15</b> — 필요한 사람과 연결되는 15분</div>
+    <div class="tag">필요한 경험을 가진 대학생과 15분 동안 만나 직접 도움과 피드백을 주고받는 캠퍼스 매칭 서비스</div>
+  </div>
+
+  <!-- ==================== 1 ==================== -->
+  <h1 class="sec">1. 아이디어 명칭</h1>
+  <p><b class="k">Link15 — 필요한 사람과 연결되는 15분</b></p>
+  <p class="lead">필요한 경험을 가진 대학생과 15분 동안 만나 직접 도움과 피드백을 주고받는 캠퍼스 매칭 서비스</p>
+
+  <!-- ==================== 2 ==================== -->
+  <h1 class="sec">2. 개요</h1>
+  <p>Link15는 도움이 필요한 대학생과 해당 경험을 가진 대학생을 연결하는 서비스이다. 발표 피드백, 포트폴리오 검토, 영어 회화 연습처럼 짧게 누군가의 도움이나 의견이 필요한 상황에서 이용한다.</p>
+  <ul>
+    <li>사용자가 필요한 도움과 가능한 시간, 선택적 리워드를 등록하면 조건에 맞는 학생을 추천한다.</li>
+    <li>두 사람이 모두 수락하면 교내 지정 장소인 <b class="k">Link Spot</b>에서 15분 동안 직접 만나 도움을 주고받는다.</li>
+    <li>양쪽이 동의한 경우 대화를 녹음하고, AI가 핵심 피드백과 다음에 할 일을 정리한다.</li>
+    <li>사용자는 정리된 내용을 확인·수정하고 필요한 항목을 실제 행동으로 이어갈 수 있다.</li>
+  </ul>
+  <div class="callout"><b>핵심은 사람을 연결하는 데서 끝나지 않고, 15분의 대화를 이후의 실행까지 이어주는 것이다.</b></div>
+
+  <!-- ==================== 3 ==================== -->
+  <h1 class="sec">3. 제안 배경</h1>
+
+  <div class="num-item">
+    <div class="badge">1</div>
+    <div class="body">
+      <div class="t">대학생에게 필요한 것은 추가적인 정보가 아니라 '학습 방향을 잡아주는 도움'</div>
+      <p>대학에서는 고등학교보다 학습 범위가 넓고, 학생 스스로 공부 방법과 우선순위를 정해야 하는 경우가 많다. 어려움의 이유는 수업 내용을 모르기 때문만이 아니다. 무엇부터 공부해야 하는지, 어디서 막혀 있는지, 어떤 방식으로 접근해야 하는지를 스스로 판단하는 것 자체가 중요한 학습 능력이다.</p>
+      <div class="evidence">
+        <span class="lbl">근거 연구</span>
+        <p>49개 연구 · 5,786명의 대학생을 분석한 메타분석에서 자기조절학습 훈련이 학업 성과를 향상시켰으며(g=0.37), 특히 <b>피드백이 포함된 프로그램</b>에서 학습전략·동기 측면의 효과가 더 크게 나타났다.</p>
+        <p class="src">Self-regulated learning training programs enhance university students' academic performance, self-regulated learning strategies, and motivation: A meta-analysis — Contemporary Educational Psychology, 2021</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="num-item">
+    <div class="badge">2</div>
+    <div class="body">
+      <div class="t">실제 대학에서도 '먼저 배운 학생이 다른 학생을 돕는 방식'을 운영</div>
+      <p>이러한 학습 지원의 필요성은 실제 대학 프로그램에서도 확인할 수 있다. 같은 수업이나 비슷한 경험을 먼저 해본 학생이 다른 학생의 학습을 도와주는 방식은 이미 대학 내에서 실제 학습지원 방법으로 활용되고 있다.</p>
+      <div class="evidence">
+        <span class="lbl">실제 운영 사례 — 세종대학교</span>
+        <ul>
+          <li><b>STAR 기초학력 프로그램 (2026-2)</b>: 일반물리학1·2, 미적분학1·2, 사회과학수학 대상. 해당 과목을 A학점 이상으로 이수한 튜터 1명 + 학생 2~3명 소그룹 튜터링.</li>
+          <li><b>창의나눔튜터링 (2026-2)</b>: 전공기초·필수·선택 과목 대상. 우수 성적 이수자가 수강생의 학습 지원. 튜터에게 30만~40만원 장학금을 제공해 <b>도움을 주는 학생에게도 참여 동기</b>를 부여.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="num-item">
+    <div class="badge">3</div>
+    <div class="body">
+      <div class="t">대학 수업을 보완하는 별도의 유료 학습 시장도 존재</div>
+      <p>학교 수업 이외에 대학 과목만을 별도로 다루는 인터넷 강의와 교재가 판매되고 있다. 이는 정규 수업만으로 부족한 부분을 학생들이 추가 상품으로 보완하고 있음을 보여준다. 다만 이러한 강의는 개념을 처음부터 학습하기에는 적합하지만, <b>지금 당장 막힌 부분에 대한 개인적 피드백</b>을 받는 방식은 아니다.</p>
+      <div class="evidence">
+        <span class="lbl">시장 사례 — 유니스터디 대학 전공 강의</span>
+        <ul>
+          <li>미분적분학 + 일반물리학 패키지: 207강</li>
+          <li>공학수학1·2 패키지: 150강</li>
+          <li>대학생 대상 개념 설명·문제풀이·학습전략을 별도 상품으로 제공</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="num-item">
+    <div class="badge">4</div>
+    <div class="body">
+      <div class="t">연구에서도 또래에게 도움을 받는 방식의 학습 효과가 확인됨</div>
+      <p>2025년 발표된 고등교육 또래 튜터링 메타분석(27개 실험·준실험 연구 종합)에서 또래 튜터링이 대학생의 학업 성과에 중간 수준의 긍정적 효과(<b>g=0.480</b>)를 보였고, 특히 <b>개별화된 튜터링</b>에서 효과가 더 컸다. 별도 메타분석(29개 연구, 4,738명)에서는 학생들이 서로 설명·토론하는 Peer Instruction 방식이 전통 강의보다 학습 성과에 긍정적 영향을 주는 것으로 나타났다.</p>
+      <div class="evidence">
+        <span class="lbl">근거 연구</span>
+        <p class="src">Zhang, C. et al. (2025). The Impact of Peer Tutoring Programs on Students' Academic Performance in Higher Education: A Meta-Analysis — The Asia-Pacific Education Researcher</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="num-item">
+    <div class="badge">5</div>
+    <div class="body">
+      <div class="t">하지만 기존 방식은 '지금 잠깐 필요한 도움'을 받기에 한계가 있음</div>
+      <ul>
+        <li><b>정식 튜터링</b>: 효과적이지만 장기 참여가 필요 — STAR 기초학력은 최소 7회·회당 90분 이상, 창의나눔튜터링도 유사한 장기 프로그램.</li>
+        <li><b>인터넷 강의</b>: 과목 전체를 체계적으로 공부하기엔 적합하지만 수십~수백 강 구성이라 짧고 구체적인 문제 해결에는 무겁다.</li>
+        <li><b>친구·선배에게 질문</b>: 가장 빠르지만, 내가 필요한 경험을 가진 사람을 항상 알고 있는 것은 아니다.</li>
+      </ul>
+      <div class="callout">장기간의 튜터링과 혼자 검색하는 방식 사이에는 <b>"지금 필요한 부분만 짧게 물어보고 방향을 확인할 수 있는 방법"</b>이 필요하다.</div>
+    </div>
+  </div>
+
+  <div class="num-item">
+    <div class="badge">6</div>
+    <div class="body">
+      <div class="t">Link15는 이 공백을 같은 캠퍼스 안에서 해결하고자 함</div>
+      <p>새로운 강의를 제공하는 서비스가 아니라, <b>이미 해당 과목이나 활동을 경험해본 사람과 지금 도움이 필요한 사람을 직접 연결</b>하는 서비스이다.</p>
+      <div class="quotes">
+        <div class="q">공업수학 문제를 풀고 있는데 어떤 개념부터 다시 봐야 하는지 모르겠어요.</div>
+        <div class="q">발표 자료를 만들었는데 처음 보는 사람이 이해할 수 있는지 봐주세요.</div>
+        <div class="q">이 전공 수업을 다음 학기에 들으려고 하는데 어떻게 공부하면 좋을지 알려주세요.</div>
+        <div class="q">포트폴리오 첫 화면에서 어떤 부분을 수정해야 할지 의견을 듣고 싶어요.</div>
+        <div class="q">영어 자기소개를 실제 사람 앞에서 한번 연습해보고 싶어요.</div>
+      </div>
+      <p>같은 학교에서 해당 경험이 있는 학생과 연결되기 때문에 일반적인 인터넷 검색이나 AI 답변보다 자신의 수업과 학교 환경에 가까운 조언을 받을 수 있다. 15분이라는 짧은 기준 덕분에 장기 튜터링을 신청하기 부담스러운 상황에서도 가볍게 이용할 수 있다.</p>
+      <div class="callout">Link15가 해결하려는 핵심 문제는 <b>"정보가 없다"</b>가 아니라 <b>"지금 내 상황에서 어떤 방향으로 가야 하는지 확인하기 어렵다"</b>는 점이다.</div>
+    </div>
+  </div>
+
+  <div class="num-item">
+    <div class="badge">7</div>
+    <div class="body">
+      <div class="t">활용 빈도와 중요성</div>
+      <p>매일 접속하는 서비스보다 <b>도움이 필요한 순간마다 반복적으로 사용하는 서비스</b>를 목표로 한다.</p>
+      <table class="plain">
+        <tr><th style="width:26%">시기</th><th>활용 예시</th></tr>
+        <tr><td>학기 초</td><td>수업 선택, 학습 방법 문의</td></tr>
+        <tr><td>학기 중</td><td>과제·팀 프로젝트·코딩·실험·전공 공부에서 막힌 부분의 방향 확인</td></tr>
+        <tr><td>중간·기말고사</td><td>공부 우선순위와 이해 부족 부분 점검</td></tr>
+        <tr><td>발표·공모전·취업 준비</td><td>발표 피드백, 포트폴리오 검토, 자기소개 연습</td></tr>
+      </table>
+      <p>특정 과목에 한정되지 않고 학습·프로젝트·발표·진로 준비 등 대학생활 전반에서 반복적으로 발생하는 <b class="k">"짧은 피드백이 필요한 순간"</b>을 대상으로 확장할 수 있다.</p>
+    </div>
+  </div>
+
+  <!-- ==================== 4 ==================== -->
+  <h1 class="sec">4. 세부 내용</h1>
+
+  <h2 class="sub"><span class="no">4-1.</span>서비스 이용 과정</h2>
+  <p class="lead">짧은 만남에서 얻은 도움을 실제 학습과 행동으로 이어가는 서비스 — 대화 내용과 AI의 행동 제안을 구분하고, 실행할 일은 사용자가 결정한다.</p>
+  <div class="flow">
+    <span class="step">대화 기록<br/><span style="font-weight:400;font-size:8pt">동의한 활동 구간만 녹음</span></span><span class="arr">→</span>
+    <span class="step">AI 회고<br/><span style="font-weight:400;font-size:8pt">피드백과 근거를 정리</span></span><span class="arr">→</span>
+    <span class="step">행동 선택<br/><span style="font-weight:400;font-size:8pt">확인·수정 후 직접 선택</span></span>
+  </div>
+  <div class="steps">
+    <div class="card">
+      <span class="st">① 도움 요청</span>
+      <ul>
+        <li>필요한 도움을 자연어로 작성하고 날짜·시간·Link Spot·선택적 리워드를 설정</li>
+        <li>AI가 넓거나 모호한 요청을 15분 안에 수행 가능한 구체적 활동으로 정리</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="st">② 경험 기반 추천과 상호 수락</span>
+      <ul>
+        <li>요청 내용·상대방의 경험·가능한 시간과 장소를 바탕으로 후보 추천</li>
+        <li>학과·학년·도움 분야·후기와 추천 이유를 확인한 뒤 매칭 요청</li>
+        <li>두 사람이 모두 수락하면 도움 범위와 일정 확정</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="st">③ Link Spot 체크인 및 15분 대화</span>
+      <ul>
+        <li>교내 지정 장소의 QR로 도착 확인, 양쪽 체크인 시 세션 시작</li>
+        <li>사전에 정한 목적에 집중해 하나의 문제에 대한 피드백이나 방향을 찾음</li>
+        <li>녹음은 각자 별도로 동의 — 한 사람이라도 원하지 않으면 녹음 없이 진행</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="st">④ AI 회고와 활동 기록</span>
+      <ul>
+        <li>녹음 동의 시 음성→텍스트 변환 후 핵심 피드백·미해결 질문·다음 행동 정리</li>
+        <li>실제 대화 내용과 AI의 추가 제안을 구분, 사용자가 확인·수정·삭제</li>
+        <li>완료된 만남과 후기를 활동 기록에 저장하고 합의한 리워드 제공</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sub"><span class="no">4-2.</span>실제 서비스 구현과 주요 UI/UX</h2>
+  <p>시작 화면, 홈, 도움 요청, 상대 탐색 및 매칭, 일정, Link Spot 체크인, 활동 관리 등 주요 흐름을 체험할 수 있도록 모바일 웹으로 구현했다. 스마트폰 사용을 고려한 화면 구성·버튼·화면 이동·상태 표시로 이용 과정을 구체적으로 확인할 수 있다.</p>
+  <p><span class="demo-link">데모 주소 &nbsp;https://saitgak.vercel.app</span></p>
+
+  <div class="figrow">
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/01-onboarding.png" alt="온보딩" /></div>
+      <figcaption><b>① 시작 화면</b><br/>서비스 핵심 가치 전달과 진입점</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/02-home.png" alt="홈" /></div>
+      <figcaption><b>② 홈</b><br/>도움 분야 선택, 예정된 세션 안내,<br/>지금 만날 수 있는 사람 탐색</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/03-request.png" alt="요청 작성" /></div>
+      <figcaption><b>③ 도움 요청</b><br/>자연어 작성 → AI가 15분 활동으로 정리 제안,<br/>시간·장소·보상 선택</figcaption>
+    </figure>
+  </div>
+  <div class="figrow">
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/04-match.png" alt="매칭 결과" /></div>
+      <figcaption><b>④ 매칭 결과</b><br/>매치율과 추천 이유를 함께 제시</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/07-checkin.png" alt="체크인" /></div>
+      <figcaption><b>⑤ Link Spot 체크인</b><br/>QR 도착 확인, 양쪽 체크인 상태,<br/>각자의 녹음 동의 선택</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/08-live.png" alt="라이브 세션" /></div>
+      <figcaption><b>⑥ 15분 세션</b><br/>남은 시간·녹음 상태·중지 버튼만 표시해<br/>대화 몰입 유지</figcaption>
+    </figure>
+  </div>
+  <div class="figrow">
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/09-retro.png" alt="AI 회고" /></div>
+      <figcaption><b>⑦ AI 회고</b><br/>대화 내용(원문 근거)과 AI 행동 제안을<br/>구분해 표시, 검토 후 행동 선택</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/10-points.png" alt="마일리지" /></div>
+      <figcaption><b>⑧ 활동 관리</b><br/>매칭 이력·후기·가상 마일리지<br/>충전·보류·이전 기록 확인</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="../screenshots/submission/11-sessions.png" alt="일정" /></div>
+      <figcaption><b>⑨ 일정 관리</b><br/>예정된 세션과 지난 활동 이력 조회</figcaption>
+    </figure>
+  </div>
+
+  <div class="callout"><b>현재 성과</b> — UI/UX와 핵심 이용 흐름을 구현한 데모이다. 실제 학생 인증, 데이터베이스, AI 추천·요청 정리, 음성 인식·회고, 결제·정산은 후속 연동과 검증이 필요하다. 이미 제작된 데모를 바탕으로 기능을 연결하고 사용자 테스트를 진행할 수 있다는 점에서 실행 기반을 확보했다.</div>
+
+  <h2 class="sub"><span class="no">4-3.</span>구현 구조 및 실행 방안</h2>
+  <div class="sys">
+    <div class="node"><div class="t">모바일 웹 (PWA)</div><div class="d">요청·수락·체크인<br/>회고 검토·행동 선택</div></div>
+    <div class="node"><div class="t">서버 · 데이터베이스</div><div class="d">사용자·요청·예약<br/>활동 기록 관리</div></div>
+    <div class="node"><div class="t">AI 기능</div><div class="d">요청 정리·추천<br/>음성 인식·회고 생성</div></div>
+    <div class="node"><div class="t">Link Spot</div><div class="d">현장 QR 체크인<br/>세션 진행 환경</div></div>
+  </div>
+  <table>
+    <tr><th style="width:14%">단계</th><th>내용</th></tr>
+    <tr><td>1단계</td><td>현재 데모에 학교 이메일 인증, 사용자 프로필, 요청·예약 데이터베이스 연결</td></tr>
+    <tr><td>2단계</td><td>요청 정리와 경험 기반 추천, 중복 예약 관리, 알림 기능 구현</td></tr>
+    <tr><td>3단계</td><td>양쪽 녹음 동의, 음성 인식, AI 회고와 사용자 수정 기능 구현</td></tr>
+    <tr><td>4단계</td><td>발표 피드백부터 교내 파일럿 진행 — 매칭률, 만남 완료율, 15분의 적절성, 다음 행동의 명확성, 재사용 의향 확인</td></tr>
+  </table>
+
+  <h2 class="sub"><span class="no">4-4.</span>기존 유사 서비스와의 차별성</h2>
+  <table>
+    <tr><th style="width:20%">서비스</th><th style="width:42%">특징</th><th>Link15와의 차이</th></tr>
+    <tr><td>인프런 멘토링</td><td>전문 멘토에게 기술·커리어·포트폴리오 관련 도움을 받는 서비스</td><td>같은 캠퍼스에서 해당 경험을 먼저 해본 <b>학생</b>과 일상적인 작은 요청을 연결</td></tr>
+    <tr><td>ADPList</td><td>다양한 분야의 멘토와 온라인 세션을 연결</td><td>대학생활의 맥락을 공유하는 학생 간 <b>대면 활동</b>과 이후의 <b>AI 회고</b>에 초점</td></tr>
+    <tr><td>MentorCruise</td><td>장기 멘토링과 일회성 세션 제공</td><td>지속적인 멘토 관계보다 <b>지금 필요한 도움을 짧게</b> 주고받는 상황을 대상으로 함</td></tr>
+  </table>
+  <p>주요 차별점은 <b class="k">같은 캠퍼스의 학생 · 구체적인 도움 요청 · 15분 대면 만남 · Link Spot 체크인 · AI 회고</b>를 하나의 이용 흐름으로 결합한 점이다. 도움을 받는 학생도 자신이 경험한 분야에서는 도움 제공자로 참여할 수 있다.</p>
+
+  <h2 class="sub"><span class="no">4-5.</span>창의성 및 독창성</h2>
+  <p class="lead">매칭이나 멘토링 자체보다 <b>대학생의 짧은 도움 상황에 맞게 여러 기능을 연결</b>한 데 독창성이 있다.</p>
+  <table class="plain">
+    <tr><th style="width:22%">요소</th><th>내용</th></tr>
+    <tr><td>15분 도움</td><td>발표 한 번 들어주기, 문제 접근 방향 확인처럼 작은 요청도 주고받을 수 있음</td></tr>
+    <tr><td>캠퍼스 기반 매칭</td><td>같은 수업과 학교생활을 경험한 학생의 조언을 연결</td></tr>
+    <tr><td>Link Spot</td><td>온라인 매칭을 실제 교내 공간과 QR 체크인으로 이어줌</td></tr>
+    <tr><td>AI 회고</td><td>대화에서 받은 피드백을 정리해 이후의 실행으로 연결</td></tr>
+  </table>
+
+  <!-- ==================== 5 ==================== -->
+  <h1 class="sec">5. 사업화 방안</h1>
+
+  <h2 class="sub"><span class="no">5-1.</span>초기 시장 진입</h2>
+  <p>한 대학의 특정 학과나 프로그램에서 시작해 실제 매칭이 발생하는 환경을 먼저 만든다. 초기에는 <b>학생 20~50명과 Link Spot 1개</b>를 중심으로 '15분 발표 피드백 데이'를 운영하고 도움 제공자를 사전 모집한다. 정해진 시간과 장소에 참여자를 모아 매칭 가능성을 높인 뒤 학습 상담·포트폴리오·언어 연습 등으로 확대한다.</p>
+  <p>주요 도입 고객은 <b>교수학습개발센터, 비교과 프로그램 운영 부서, 취·창업지원 부서</b> 등이다. 학생이 이용하고 대학이 프로그램 운영비를 지불하는 구조를 초기 사업화 모델로 삼는다.</p>
+
+  <h2 class="sub"><span class="no">5-2.</span>수익 모델</h2>
+  <table>
+    <tr><th style="width:24%">수익원</th><th>내용</th></tr>
+    <tr><td>① 대학 프로그램 운영 패키지</td><td>모집·인증, 매칭, 일정 관리, QR 체크인, 활동 완료 확인, AI 회고, 운영 통계를 제공. 초기에는 기간·참여 인원에 따른 프로그램 단위 계약으로 시작하고, 반복 도입이 확인되면 학기 단위 계약으로 확대.</td></tr>
+    <tr><td>② 도움 거래 수수료</td><td>학생이 무료 또는 리워드 포함 도움을 선택하고, 유료 요청 완료 시 플랫폼 수수료를 받는 방식을 검토. 현재 데모는 가상 마일리지를 사용하며, 실제 수수료율과 결제·정산은 운영 비용과 관련 요건 확인 후 결정.</td></tr>
+    <tr><td>③ Link Spot 운영 지원</td><td>대학의 기존 스터디룸 등에서 QR 체크인과 세션 진행 환경을 구성. 필요에 따라 기기 대여·설치·유지보수·현장 운영을 선택형 부가 서비스로 제공.</td></tr>
+  </table>
+
+  <h2 class="sub"><span class="no">5-3.</span>참여 유지와 사업성 검증</h2>
+  <ul>
+    <li>도움 제공자에게 <b>마일리지·후기·활동 이력</b> 등의 참여 동기를 제공하고, 대학과 협의해 비교과 활동 인정이나 대학 활동 포인트와 연계.</li>
+    <li>도움 제공으로 얻은 마일리지를 다른 도움을 받을 때 사용하도록 해 <b>학생 간 도움의 순환</b>을 유도.</li>
+    <li>파일럿에서 매칭·만남 완료율, 만족도, 재이용·재제공 의향, 적정 보상 수준을 확인.</li>
+    <li>대학 담당자의 운영 편의성·유료 재도입 의사와 학생 개인의 결제 의사를 각각 검증 — 참여율만으로 유료 수요를 판단하지 않고 실제 결제와 재계약 여부를 확인.</li>
+  </ul>
+
+  <h2 class="sub"><span class="no">5-4.</span>사업화 및 확장 계획</h2>
+  <div class="timeline">
+    <div class="ph"><div class="t">단기</div>기존 데모에 인증·데이터·AI 기능을 연결하고 발표 피드백 파일럿 진행</div>
+    <div class="ph"><div class="t">중기</div>학습·포트폴리오·언어 연습으로 확대하고 대학 부서와 유료 프로그램 운영 추진</div>
+    <div class="ph"><div class="t">장기</div>한 대학에서 이용자와 운영 데이터를 확보한 뒤 다른 대학에 적용. 이후 대학 간 교류·지역 청년 커뮤니티로 확장 가능성 검토</div>
+  </div>
+  <p>이미 주요 이용 흐름을 구현한 데모가 있어 대학 담당자와 학생에게 서비스를 직접 보여주고, 피드백을 받아 실제 운영으로 발전시킬 수 있다.</p>
+
+  <!-- ==================== 6 ==================== -->
+  <h1 class="sec">6. 기대효과</h1>
+  <table>
+    <tr><th style="width:26%">구분</th><th>기대효과</th></tr>
+    <tr><td>① 학생의 학습과 실행 지원</td><td>필요한 순간에 경험자의 피드백을 받아 막힌 부분과 다음 행동을 확인. AI 회고로 대화의 핵심을 다시 확인하고 실제 학습·수정 작업으로 이어감.</td></tr>
+    <tr><td>② 학생 간 경험 공유와 교류 확대</td><td>도움을 받는 학생도 자신의 경험을 다른 학생에게 제공. 학과·학년을 넘어 경험을 나누고 도움 제공 기록과 후기로 참여 동기 형성.</td></tr>
+    <tr><td>③ 대학 프로그램 운영 지원</td><td>매칭·일정 조율·참여 확인·활동 기록을 하나의 흐름으로 관리해 담당자의 반복 업무를 줄임. 기존 튜터링·멘토링이 다루기 어려운 짧은 피드백 수요를 보완.</td></tr>
+    <tr><td>④ 캠퍼스 내 도움의 순환</td><td>학생이 가진 경험과 교내 공간을 활용해 필요한 도움에 접근할 수 있는 기회를 넓힘. 대학별 운영 모델을 검증·확산해 학생 간 지식과 경험이 순환하는 네트워크 조성.</td></tr>
+  </table>
+
+</div>
+</body>
+</html>
