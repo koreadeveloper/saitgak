@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  server: { proxy: { "/api": "http://127.0.0.1:" + (process.env.LINK15_API_PORT || "8787") } },
+  server: { proxy: { "/api": { target: "http://127.0.0.1:" + (process.env.LINK15_API_PORT || "8787"), changeOrigin: false } } },
   plugins: [
     react(),
     tailwindcss(),
