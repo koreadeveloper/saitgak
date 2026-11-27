@@ -1,0 +1,71 @@
+:root{--brand-accent:#7565ad;--brand-accent-hover:#645397;--brand-ink:#191a1e;--site-ink:#191a1e;--site-muted:#737b89;--site-accent:#7565ad;--site-border:#e4e8f0;--site-surface:#fff}
+.site-app{--web-blue:#7565ad;--web-purple:#7565ad;--web-ink:#191a1e;background:#fff;color:#191a1e}
+.site-app .site-main-action,.site-app .web-pill,.site-app .btn-primary,.site-app .detail-dock .btn-primary{background:#7565ad;color:#fff;box-shadow:none}
+.site-app .site-main-action:hover,.site-app .web-pill:hover,.site-app .btn-primary:hover:not(:disabled){background:#645397}
+.site-app .btn-primary:disabled{opacity:.4;cursor:not-allowed}
+.site-app .web-pill-light{background:#f1edf8;color:#7565ad}
+.site-app .site-header{background:#ffffffed;border-color:#edf0f5}
+.site-app .site-desktop-nav>a,.site-app .site-login-link{color:#707786}
+.site-app .site-desktop-nav>a[aria-current=page]{color:#191a1e}
+.site-app .site-desktop-nav>a[aria-current=page]::after{background:#7565ad}
+.site-app .site-header-home.is-over-hero{background:transparent;border-color:transparent}
+.site-app .site-header-home.is-over-hero .site-desktop-nav>a,.site-app .site-header-home.is-over-hero .site-login-link{color:#fff}
+.site-app .site-header-home.is-over-hero .site-desktop-nav>a[aria-current=page]::after{background:#fff}
+.site-app .site-header-home.is-over-hero .site-main-action{background:#fff;color:#7565ad}
+.site-app .home-refined .photo-hero-actions .web-pill{background:#fff;color:#7565ad}
+.site-app .photo-hero-copy em{color:#e8dcf6}
+.site-app .photo-hero-audience,.site-app .photo-hero-scroll{color:#eee7f7}
+.site-app .home-refined .photo-hero-backdrop::after{background:linear-gradient(90deg,#10131ec9,#10131e70 48%,#10131e15),linear-gradient(0deg,#fff,transparent 28%)}
+.site-app .site-account-menu{border-color:#e4e8f0;box-shadow:0 14px 40px #16234912}
+.site-app .site-account-menu a:hover,.site-app .site-account-menu button:hover{background:#f1edf8;color:#7565ad}
+.site-app .site-footer{background:#fff;border-top:1px solid #edf0f5;color:#667084}
+.site-app .site-footer-note{border-color:#e4e8f0;color:#8a92a0}
+.site-app .site-footer>div>p{color:#8a92a0}
+.site-app .home-refined .home-section-heading h2,.site-app .home-refined .category-editorial .category-shelf-heading h2,.site-app .home-refined .web-faq h2,.site-app .page-lead h2,.site-app .people-directory-heading h1{color:#191a1e}
+.site-app .home-section-heading p,.site-app .category-shelf-heading p,.site-app .page-lead-note,.site-app .web-faq details p{color:#7a8290}
+.site-app .home-heading-with-link>a{color:#7565ad}
+.site-app .category-shelf-paging button{color:#43516b}
+.site-app .category-shelf-paging button:hover:not(:disabled){color:#7565ad;border-color:#7565ad}
+.site-app .category-shelf-paging button:disabled{color:#a4adbc}
+.site-app .category-shelf-more>button{color:#7565ad;border-color:#c2add8}
+.site-app .category-shelf-more>button:hover{background:#f1edf8;border-color:#7565ad}
+.site-app .category-editorial-link:hover{border-color:#ab8fc5}
+.site-app .category-shelf-scrollbar{accent-color:#7565ad}
+.site-app .category-shelf-scrollbar::-webkit-slider-runnable-track{background:#e6ddef}
+.site-app .category-shelf-scrollbar::-webkit-slider-thumb{background:#7565ad}
+.site-app .category-shelf-scrollbar::-moz-range-track{background:#e6ddef}
+.site-app .category-shelf-scrollbar::-moz-range-thumb{background:#7565ad}
+.site-app .category-filter button,.site-app .story-category-bar .category-filter button{background:#f7f3fb;border-color:transparent;color:#6f7889}
+.site-app .category-filter button:hover{background:#eee7f6;color:#7565ad}
+.site-app .category-filter button[aria-pressed=true]{background:#7565ad;border-color:#7565ad;color:#fff}
+.site-app .category-filter .category-more-toggle{background:#fff;border-color:#d9e1f1;color:#6f7889}
+.site-app .connection-flow a{color:#909aab}
+.site-app .connection-flow [aria-current]{color:#7565ad}
+.site-app .connection-flow [aria-current] i{background:#7565ad;border-color:#7565ad;box-shadow:0 0 0 4px #7565ad12}
+.site-app .connection-flow i{border-color:#c6cfdf}
+.site-app .request-web-card,.site-app .card{border-color:#e4e8f0;box-shadow:0 6px 25px #192a4d05}
+.site-app .request-web-card>small,.site-app .page-lead .editorial-index{color:#9980ae}
+.site-app .input:focus,.site-app textarea:focus{border-color:#b095ca;box-shadow:0 0 0 3px #7565ad0c}
+.site-app .detail-header,.site-app .detail-header .editorial-icon{color:#8993a3;border-color:#e4e8f0}
+.site-app .detail-dock{background:#ffffffed;border-color:#e4e8f0}
+.site-app .detail-dock .detail-like{color:#8492aa;border-color:#dce3f0}
+.site-app .detail-like[aria-pressed=true]{color:#7565ad}
+.site-app .people-art,.site-app .people-art[data-tone]{background:#f0eaf7;color:#526785}
+.site-app .profile-editorial .detail-section{border-color:#e4e8f0}
+.site-app .profile-editorial .detail-section h3{color:#191a1e}
+.site-app .profile-editorial .detail-section p{color:#758092}
+.site-app .session-stage{background:#191a1e}
+.category-catalog{color:#191a1e;border-color:#e0e6f0;background:#fff}
+.category-catalog .category-catalog-header h2,.category-catalog .category-catalog-results h3{color:#191a1e}
+.category-catalog-results a p{color:#7b8596}
+.category-catalog-results>ul>li{border-color:#e9edf4}
+.category-catalog-results a:hover,.category-catalog-header button:hover{background:#f8f5fc}
+.category-catalog-header button,.category-catalog-search>svg{color:#71819e}
+.category-catalog-search input{border-color:#dfe5f0}
+.category-catalog-search input:focus{border-color:#b095ca;box-shadow:0 0 0 3px #7565ad0d}
+.category-catalog a:focus-visible,.category-catalog button:focus-visible,.site-app button:focus-visible,.site-app a:focus-visible{outline-color:#7565ad}
+.site-app .text-blue-600,.site-app .text-blue-500,.site-app .text-indigo-600,.site-app .text-indigo-500{color:#7565ad}
+.site-app .bg-blue-600,.site-app .bg-blue-500,.site-app .bg-indigo-600{background-color:#7565ad}
+.site-app .bg-blue-50,.site-app .bg-indigo-50{background-color:#f3eef9}
+.site-app .bg-blue-100,.site-app .bg-indigo-100{background-color:#e9dff3}
+.site-app .border-blue-200,.site-app .border-blue-300,.site-app .border-indigo-200{border-color:#d7c7e7}
