@@ -1,5 +1,5 @@
 // Launch features share the same authentication, authorization and storage as the core API.
-export const POLICY_VERSION='2026-11-28'
+export const POLICY_VERSION='2026-11-28.2'
 export function requireStudent(env,user,fail){if(env.REQUIRE_STUDENT_VERIFICATION==='false'||user.role==='admin')return;if(!user.student_verified)fail(403,'재학 확인 후 이용할 수 있습니다. 마이페이지에서 재학 확인을 신청해 주세요.');if(user.policy_version!==POLICY_VERSION)fail(403,'마이페이지에서 이용 안내와 개인정보 처리 내용을 확인해 주세요.')}
 export function aiConfigured(env){return env.AI_PRIVACY_READY==='true'&&!!env.OPENAI_API_KEY&&!!env.OPENAI_SUMMARY_MODEL&&Number(env.AI_DAILY_LIMIT)>0}
 export async function readiness(req,env,c){
