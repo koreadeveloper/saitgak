@@ -5,7 +5,7 @@ export function aiConfigured(env){return env.AI_PRIVACY_READY==='true'&&!!env.OP
 export async function readiness(req,env,c){
  const {user,body,str,secret,fail,json,first,rows,id,digest,passwordHash,hex,same,rate}=c
  const url=new URL(req.url),path=url.pathname,method=req.method,now=Date.now()
- const clearCookie={'Set-Cookie':`link15_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${url.protocol==='https:'?'; Secure':''}`}
+ const clearCookie={'Set-Cookie':`${c.cookieName}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${url.protocol==='https:'?'; Secure':''}`}
  const audit=(op,target)=>env.DB.prepare('INSERT INTO audit_log(id,actor_id,operation,target_id,created_at) VALUES(?,?,?,?,?)').bind(id('log'),user.id,op,target,now)
  const admin=()=>{if(user.role!=='admin')fail(403,'운영자만 처리할 수 있습니다.')}
  async function participant(requestId){const r=await first(env,'SELECT * FROM requests WHERE id=?',requestId);if(!r)fail(404,'예약을 찾을 수 없습니다.');if(![r.requester_id,r.recipient_id].includes(user.id))fail(403,'예약 참여자만 이용할 수 있습니다.');return r}
