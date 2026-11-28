@@ -65,7 +65,7 @@ export default function CheckIn() {
 
         <div className="card mt-4 divide-y divide-gray-100">
           <div className="flex items-center gap-3 p-4">
-            <Avatar name="김" gradient={['#60a5fa', '#4f46e5']} size={40} />
+            <Avatar name="김" gradient={['#60a5fa', '#3182f6']} size={40} />
             <span className="flex-1 text-[14px] font-semibold">
               나 (김민준)
             </span>

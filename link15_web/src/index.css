@@ -326,20 +326,20 @@ body.screen-onboarding {
 .account-intro p { margin-bottom: 15px; font-size: 11px; letter-spacing: .16em; }
 .account-intro span { display: block; margin-top: 10px; font-size: 13px; color: #ddd; }
 @theme {
-  --color-blue-50:#f0efff;
-  --color-blue-100:#e1dfff;
-  --color-blue-200:#c6c4ff;
-  --color-blue-400:#8c86f2;
-  --color-blue-500:#6465e8;
+  --color-blue-50:#f2f4f6;
+  --color-blue-100:#f2f4f6;
+  --color-blue-200:#d9e0ea;
+  --color-blue-400:#a8b8d0;
+  --color-blue-500:#3182f6;
   --color-blue-600:#4553df;
   --color-blue-700:#3745bd;
 }
 @theme {
-  --color-blue-50:#f5f1fb;
-  --color-blue-100:#e8def4;
-  --color-blue-200:#d4c4e7;
-  --color-blue-400:#b19acb;
-  --color-blue-500:#9680b5;
-  --color-blue-600:#7866ad;
-  --color-blue-700:#65508f;
+  --color-blue-50:#f2f4f6;
+  --color-blue-100:#f2f4f6;
+  --color-blue-200:#c9d3e2;
+  --color-blue-400:#9caec9;
+  --color-blue-500:#3182f6;
+  --color-blue-600:#3182f6;
+  --color-blue-700:#3182f6;
 }

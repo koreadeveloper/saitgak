@@ -16,3 +16,6 @@ dev-dist/
 coverage/
 playwright-report/
 test-results/
+
+.backups/
+*.backup.sqlite

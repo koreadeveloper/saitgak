@@ -148,7 +148,7 @@ export default function ConnectionStory() {
         <div className="narrative-copy">
           <h2>도움 요청부터<br/><em>AI 요약까지.</em></h2>
           <p>같은 캠퍼스의 동료와 질문을 나누고,<br/>대화의 핵심을 다음 행동으로 이어가세요.</p>
-          <div className="narrative-step-cards" aria-label="이용 과정">
+          <small className="narrative-availability">이용 과정 예시 · AI 요약은 준비 중이에요.</small><div className="narrative-step-cards" aria-label="이용 과정">
             {[{title:'도움 요청',text:'질문과 시간·장소를 정해요.',index:0},{title:'동료와 만남',text:'동료를 선택하고 15분간 이야기해요.',index:1},{title:'AI 요약',text:'피드백과 다음 행동을 확인해요.',index:4}].map((item,index) => <button key={item.title} type="button" aria-pressed={(active === 0 ? 0 : active === 4 ? 2 : 1) === index} onClick={() => goTo(item.index)}><strong>{item.title}</strong><span>{item.text}</span></button>)}
           </div>
           <Link to={step.path}>{step.action}</Link>

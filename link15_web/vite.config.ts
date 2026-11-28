@@ -17,7 +17,7 @@ export default defineConfig({
         short_name: 'LINK15',
         description: '15분의 연결, 몰입에서 실행까지',
         lang: 'ko',
-        theme_color: '#7565ad',
+        theme_color: '#1b64da',
         background_color: '#ffffff',
         display: 'standalone',
         start_url: '/',

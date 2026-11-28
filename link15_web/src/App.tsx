@@ -1,5 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import ServiceErrorBoundary from './components/ServiceErrorBoundary'
 import { useEffect } from 'react'
+import SharedMeeting from './pages/SharedMeeting'
+import {SecuritySettings,StudentVerification,SupportPage,LegalPage} from './pages/ServiceOperations'
 import { useAccount } from './lib/account'
 import { SharedMyPage, SharedRequests, AdminWorkspace, SharedNotifications } from './pages/AccountWorkspace'
 import { developerLoginEnabled, useDeveloper } from './lib/developer'
@@ -50,13 +53,13 @@ function AppContent() {
   const ready = useAccount(state => state.ready)
   const loadAccount = useAccount(state => state.load)
   useEffect(() => { void loadAccount() }, [loadAccount])
-  const publicPage = pathname === '/' || pathname === '/login'
+  const publicPage = ['/', '/login', '/terms', '/privacy'].includes(pathname)
   if (!publicPage && !ready) return <main className="account-workspace" role="status">로그인 상태를 확인하고 있습니다.</main>
   if (!publicPage && !account && (!import.meta.env.DEV || !developerLoginEnabled || !developerActive)) return <Navigate to="/login" state={{ from: location.pathname + location.search + location.hash }} replace />
   return (
     <div className="site-app">
       <SiteHeader key={location.pathname + location.search} />
-      {pathname === '/' ? <Landing /> : pathname === '/login' ? <Login /> : (
+      {pathname === '/' ? <Landing /> : pathname === '/login' ? <Login /> : pathname === '/terms' ? <LegalPage/> : pathname === '/privacy' ? <LegalPage privacy/> : (
       <div className="magazine-shell web-service-shell">
         <FlowBar />
         <div className="flex-1">
@@ -65,6 +68,7 @@ function AppContent() {
               path="/"
               element={<Navigate to="/home" replace />}
             />
+            <Route path="/account/security" element={<SecuritySettings/>}/><Route path="/account/student" element={<StudentVerification/>}/><Route path="/support" element={<SupportPage/>}/><Route path="/meeting/:id" element={<SharedMeeting/>}/>
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/developer" element={<Navigate to="/home" replace />} />
             <Route path="/requests" element={account ? <SharedRequests /> : <Requests />} />
@@ -98,5 +102,5 @@ function AppContent() {
 }
 
 export default function App() {
-  return <BrowserRouter><RequestCatalogProvider><ScrollOnPageChange /><AppContent /></RequestCatalogProvider></BrowserRouter>
+  return <BrowserRouter><RequestCatalogProvider><ScrollOnPageChange /><ServiceErrorBoundary><AppContent /></ServiceErrorBoundary></RequestCatalogProvider></BrowserRouter>
 }

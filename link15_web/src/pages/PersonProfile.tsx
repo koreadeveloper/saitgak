@@ -1,4 +1,6 @@
 import { ArrowUpRight, Heart } from 'lucide-react'
+import {useState} from 'react'
+import {accountApi} from '../lib/account'
 import { useApp } from '../lib/store'
 import { Link, useParams } from 'react-router-dom'
 import { profilePhoto } from '../lib/profileImages'
@@ -10,6 +12,7 @@ import { categoryLabel, PEOPLE as EXAMPLES } from '../lib/data'
 
 export default function PersonProfile() {
   const { id } = useParams()
+  const [blockMessage,setBlockMessage]=useState('')
   const account=useAccount(s=>s.user),directory=useAccount(s=>s.directory)
   const PEOPLE=[...directory,...EXAMPLES]
   const liked = useApp((state) => id !== undefined && state.savedPeople.includes(id))
@@ -33,7 +36,7 @@ export default function PersonProfile() {
           <h2>{person.name}</h2>
           <p>{person.major} · {person.year}</p>
           <div className="social-profile-tags">{person.categories.map((category) => <span key={category}>{categoryLabel(category)}</span>)}</div>
-          <p className="social-status-message">{person.bio}</p>
+          <p className="social-status-message">{person.bio}</p>{account&&person.isExample===false&&account.id!==person.id&&<div><button className="account-text-button" onClick={()=>void accountApi('/blocks','POST',{userId:person.id}).then(()=>setBlockMessage('이용자를 차단했습니다. 새 요청과 수락을 막습니다.')).catch(e=>setBlockMessage(e.message))}>이용자 차단</button><p role="status">{blockMessage}</p></div>}
           <div className="social-profile-stats">
             <a href="#profile-reviews"><strong>{person.rating.toFixed(1)}</strong><span>평균 평점</span></a>
             <a href="#profile-reviews"><strong>{person.reviewCount}</strong><span>받은 후기</span></a>

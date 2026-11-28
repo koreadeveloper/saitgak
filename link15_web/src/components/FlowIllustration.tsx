@@ -20,7 +20,7 @@ export default function FlowIllustration({ active, category, story, onStep }: { 
       </div>}
       {active === 1 && <div className="flow-connection-scene">
         <span className="flow-illustration-eyebrow">{story.short}</span>
-        <div className="flow-connection-portraits"><div><Avatar name="나" gradient={['#f1eaf8', '#e4d7f0']} size={104} src="/images/people/profile-6.webp" /><strong>도움이 필요한 나</strong></div><div className="flow-connection-thread" aria-hidden="true"><i /><span /><i /></div><div><Avatar name={person.name} gradient={person.gradient} size={104} /><strong>{person.name}</strong></div></div>
+        <div className="flow-connection-portraits"><div><Avatar name="나" gradient={['#f2f4f6', '#dbe2ec']} size={104} src="/images/people/profile-6.webp" /><strong>도움이 필요한 나</strong></div><div className="flow-connection-thread" aria-hidden="true"><i /><span /><i /></div><div><Avatar name={person.name} gradient={person.gradient} size={104} /><strong>{person.name}</strong></div></div>
         <blockquote>{story.quote}</blockquote>
         <p className="flow-illustration-subtext">내 질문을 함께 살펴볼 동료를 선택해요.</p>
       </div>}
