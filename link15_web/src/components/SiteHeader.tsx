@@ -51,7 +51,7 @@ export default function SiteHeader() {
           {active ? <>
             <Link className="site-notifications" to="/notifications" aria-label={'알림 ' + unread + '개'}><Bell size={20} />{unread > 0 && <i />}</Link>
             <details className="site-account">
-              <summary aria-label="내 계정 메뉴"><Avatar name={account?.name || "김민준"} src={account ? account.photoUrl || '' : undefined} gradient={['#b4c2d6', '#3182f6']} size={34} /></summary>
+              <summary aria-label="내 계정 메뉴"><Avatar name={account?.name || "김민준"} src={account ? account.photoUrl || '' : undefined} gradient={['#aca3e7', '#6e65ad']} size={34} /></summary>
               <div className="site-account-menu">
                 <strong>{account?.name || "개발자"} <small>{account?.isPeer ? "승인된 동료" : "이용자"}</small></strong>
                 <Link to="/me">마이페이지</Link><Link to="/account/security">계정 보안</Link><Link to="/support">문의·신고</Link><Link to="/points">활동 포인트</Link><Link to="/saved">저장한 동료</Link>

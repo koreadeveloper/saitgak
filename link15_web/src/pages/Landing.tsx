@@ -35,7 +35,7 @@ export default function Landing() {
   }, [])
 
   useEffect(() => {
-    const sections = document.querySelectorAll('.home-refined .landing-people, .home-refined .web-faq, .home-refined .home-safety')
+    const sections = document.querySelectorAll('.home-refined .landing-people, .home-refined .web-faq')
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => entry.target.classList.toggle('is-in-view', entry.isIntersecting))
     }, { threshold: .08 })
@@ -106,8 +106,6 @@ export default function Landing() {
 
 
 
-      <section className="home-safety" aria-labelledby="safety-title"><div><span>안심하고 연결되도록</span><h2 id="safety-title">만남의 시작부터 기록까지,<br/>내 정보는 내가 관리해요.</h2><Link to="/privacy">개인정보 처리방침</Link></div><dl><div><dt>확인된 캠퍼스 동료</dt><dd>재학 확인과 동료 자격 심사를 거쳐 도움을 연결해요.</dd></div><div><dt>나에게만 보이는 활동 기록</dt><dd>내 메모와 다음에 할 일은 내 계정에서 확인해요.</dd></div><div><dt>녹음은 동의한 경우에만</dt><dd>AI 연결 전에는 직접 기록을 이용할 수 있어요.</dd></div></dl></section>
-      <section className="home-final-action"><h2>혼자 고민하던 질문,<br/>이제 함께 풀어봐요.</h2><button type="button" className="web-pill" onClick={()=>openCatalog()}>도움 요청하기</button><p>세종대 학생을 위한 무료 제한 운영</p></section>
       <section id="faq" className="web-faq web-section">
         <div><h2>자주 묻는 질문</h2></div>
         <div>{[

@@ -4,6 +4,7 @@ import {Link,useNavigate} from 'react-router-dom'
 import {accountApi,useAccount} from '../lib/account'
 import type {UploadedFile} from '../lib/account'
 import './AccountWorkspace.css'
+import './PolicyDocuments.css'
 export const POLICY_VERSION='2026-11-28'
 export type StudentCheck={id:string;user_id:string;name:string;username:string;evidence_id:string;status:string;feedback:string}
 export type SupportItem={id:string;name:string;kind:string;text:string;status:string;reply:string}
