@@ -78,6 +78,11 @@ export default function ConnectionStory() {
   const root = useRef<HTMLDivElement>(null)
   const steps = makeSteps(category)
   useEffect(() => {
+    // Each mobile chapter starts at its title, even after reading a long chapter.
+    const stage = root.current?.querySelector<HTMLElement>('.narrative-stage')
+    if (stage) stage.scrollTop = 0
+  }, [active])
+  useEffect(() => {
     const stage = root.current?.querySelector('.narrative-stage')
     if (!stage) return
     const observer = new IntersectionObserver(entries => setVisible(entries[0].isIntersecting && entries[0].intersectionRatio >= .55), { threshold: [.55] })

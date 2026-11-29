@@ -190,3 +190,12 @@
 .narrative-playback:hover{color:#7565ad}
 .narrative-playback:focus-visible{outline:2px solid #7565ad;outline-offset:4px}
 @media(max-width:760px){.narrative-playback{top:-27px;font-size:11px;min-height:24px}.meeting-substeps{padding-top:3px}}
+
+/* Keep mobile category controls in the document flow, above the story copy. */
+@media(max-width:760px){
+ .flow-narrative.click-narrative .narrative-stage{display:block;overflow-y:auto;scrollbar-width:thin}
+ .click-narrative .narrative-fields{position:static;width:87%;margin:24px auto 0;min-width:0}
+ .flow-narrative.click-narrative .narrative-layout{height:auto;min-height:0;align-content:start;padding:24px 0 28px;gap:30px}
+ .click-narrative .narrative-fields+.narrative-layout{padding-top:26px}
+ .click-narrative .narrative-visual .narrative-playback{position:static;width:max-content;margin:0 0 14px auto;min-height:32px}
+}
