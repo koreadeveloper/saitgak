@@ -21,7 +21,7 @@ export default function HomePeople() {
   const person = colleagues.find(candidate => candidate.id === selected) ?? colleagues[0]
   const saved = useApp(state => state.savedPeople.includes(person.id))
   const toggleSaved = useApp(state => state.toggleSavedPerson)
-  return <section className="web-section landing-people colleague-editorial" aria-labelledby="colleague-heading">
+  return <div className="colleague-scroll-chapter"><section className="web-section landing-people colleague-editorial" aria-labelledby="colleague-heading">
     <div className="colleague-feature" id="home-colleague-panel" role="tabpanel" aria-labelledby={'home-colleague-' + person.id}>
       <header className="colleague-heading">
         <h2 id="colleague-heading">함께할 동료를<br/><em>만나보세요.</em></h2>
@@ -55,5 +55,5 @@ export default function HomePeople() {
       }}><img src={profilePhoto(candidate.id)} alt="" width="48" height="48" loading="lazy"/><span><strong>{candidate.name}</strong><small>{categoryLabel(candidate.categories[0])}</small></span></button>)}
     </div>
     <small className="colleague-example-note">홈에 소개된 인물·후기·활동 수는 서비스 설명을 위한 예시입니다. 실제 승인된 동료는 ‘동료 찾기’에서 확인해 주세요.</small>
-  </section>
+  </section></div>
 }
