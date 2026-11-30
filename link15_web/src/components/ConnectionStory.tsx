@@ -148,7 +148,7 @@ export default function ConnectionStory() {
   const step = steps[active]
   return <div className={'flow-narrative narrative-chapter click-narrative' + (reduced ? ' is-reduced' : '')} ref={root} data-scene={active}>
     <div className="narrative-stage">
-      {active === 0 && <div className="narrative-fields"><CategoryFilter moreAfter={4} includeAll={false} value={category} onChange={value => setCategory(value ?? 'presentation')} /></div>}
+      <div className={'narrative-fields' + (active !== 0 ? ' is-inactive' : '')} aria-hidden={active !== 0} inert={active !== 0}><CategoryFilter moreAfter={4} includeAll={false} value={category} onChange={value => setCategory(value ?? 'presentation')} /></div>
       <div className="narrative-layout">
         <div className="narrative-copy">
           <h2>도움 요청부터<br/><em>AI 요약까지.</em></h2>

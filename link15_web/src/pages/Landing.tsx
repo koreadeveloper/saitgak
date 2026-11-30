@@ -16,7 +16,7 @@ export default function Landing() {
       frame = 0
       if (!hero.current) return
       const box = hero.current.getBoundingClientRect()
-      const distance = window.innerHeight * 1.25
+      const distance = window.innerHeight * .95
       const linear = media.matches ? 0 : Math.min(1, Math.max(0, (-box.top) / Math.max(distance, 1)))
       const progress = linear * linear * (3 - 2 * linear)
       hero.current.style.setProperty('--hero-progress', String(progress))
@@ -96,9 +96,7 @@ export default function Landing() {
 
       
       <div className="home-discovery-track home-fields-track"><CategoryShelf /></div>
-      <div className="home-discovery-track">
       <HomePeople />
-      </div>
       <section id="how" className="page-story-container">
         <ConnectionStory />
       </section>
