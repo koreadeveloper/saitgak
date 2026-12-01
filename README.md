@@ -1,4 +1,7 @@
-## 웹 버전
+## LINK15 웹 버전
+
+웹 화면과 공용 API의 협업 소스는 [`link15_web`](link15_web)에 있습니다.
+실행 방법은 [웹 README](link15_web/README.md), 팀원용 AI 프롬프트는 [협업 안내](link15_web/docs/TEAMWORK.md)를 참고하세요.
 
 [LINK15 웹 바로가기](https://link15-campus-test.jake337733.chatgpt.site)
 
