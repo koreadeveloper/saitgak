@@ -1,5 +1,6 @@
-/* Colour and contrast overrides for the original homepage layout. */
-.site-app:has(.home-refined) {
+/* Shared colour roles for the homepage and its three primary tabs. */
+.site-app:has(.home-refined),
+.site-app[data-cobalt-tabs] {
   --home-cobalt: #214eb0;
   --home-cobalt-hover: #193d8a;
   --home-ink: #172535;
@@ -111,4 +112,60 @@
 }
 .site-app:has(.home-refined) .site-header-home.is-over-hero .site-brand-logo-light {
   content: url('/brand/link15-wordmark-cobalt-light.svg');
+}
+
+/* Keep interaction colours consistent across the directory, inbox and bookings. */
+.site-app[data-cobalt-tabs] {
+  --brand-accent-strong: var(--home-selected);
+  --brand-accent-hover: var(--home-cobalt-hover);
+  --site-subtle: var(--home-section);
+}
+.site-app[data-cobalt-tabs] .site-brand-logo {
+  content: url('/brand/link15-wordmark-cobalt.svg');
+}
+.site-app[data-cobalt-tabs] .site-desktop-nav > a[aria-current="page"] {
+  color: var(--home-cobalt);
+}
+.site-app[data-cobalt-tabs] :is(.web-service-shell, .account-panel) {
+  background-color: var(--home-paper);
+}
+.site-app[data-cobalt-tabs] .magazine-search,
+.site-app[data-cobalt-tabs] .account-toolbar select {
+  border-color: var(--home-control-edge);
+}
+.site-app[data-cobalt-tabs] .magazine-search input::placeholder {
+  color: var(--home-text);
+}
+.site-app[data-cobalt-tabs] .photo-person-card .photo-person-cover {
+  background: #edf0f4;
+  color: var(--home-selected);
+}
+.site-app[data-cobalt-tabs] .photo-person-cover > span {
+  border-color: var(--home-line);
+  background-color: var(--home-paper);
+}
+.site-app[data-cobalt-tabs] :is(.account-primary, .detail-link, .account-text-button):hover:not(:disabled) {
+  color: var(--home-cobalt-hover);
+}
+.site-app[data-cobalt-tabs] .account-primary:hover:not(:disabled) {
+  background-color: var(--home-cobalt-hover);
+  color: #fff;
+}
+.site-app[data-cobalt-tabs] :is(.detail-link, .account-text-button) {
+  color: var(--home-cobalt);
+}
+.site-app[data-cobalt-tabs] :is(.account-request dd, .workspace-page-title h1, .magazine-directory h1) {
+  color: var(--home-ink);
+}
+.site-app[data-cobalt-tabs] .web-service-shell .booking-ticket {
+  background: var(--home-paper);
+  color: var(--home-ink);
+  box-shadow: inset 0 0 0 1px var(--home-line);
+}
+.site-app[data-cobalt-tabs] .booking-ticket .booking-ticket-action {
+  border-color: var(--home-line);
+  color: var(--home-cobalt);
+}
+.site-app[data-cobalt-tabs] .web-service-shell :is(a, button, input, select):focus-visible {
+  outline-color: var(--home-cobalt);
 }

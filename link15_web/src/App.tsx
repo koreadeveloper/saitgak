@@ -53,11 +53,12 @@ function AppContent() {
   const ready = useAccount(state => state.ready)
   const loadAccount = useAccount(state => state.load)
   useEffect(() => { void loadAccount() }, [loadAccount])
+  const cobaltTabs = ['/explore', '/requests', '/sessions'].includes(pathname)
   const publicPage = ['/', '/login', '/terms', '/privacy'].includes(pathname)
   if (!publicPage && !ready) return <main className="account-workspace" role="status">로그인 상태를 확인하고 있습니다.</main>
   if (!publicPage && !account && (!import.meta.env.DEV || !developerLoginEnabled || !developerActive)) return <Navigate to="/login" state={{ from: location.pathname + location.search + location.hash }} replace />
   return (
-    <div className="site-app">
+    <div className="site-app" data-cobalt-tabs={cobaltTabs || undefined}>
       <SiteHeader key={location.pathname + location.search} />
       {pathname === '/' ? <Landing /> : pathname === '/login' ? <Login /> : pathname === '/terms' ? <LegalPage/> : pathname === '/privacy' ? <LegalPage privacy/> : (
       <div className="magazine-shell web-service-shell">
