@@ -1,0 +1,114 @@
+/* Colour and contrast overrides for the original homepage layout. */
+.site-app:has(.home-refined) {
+  --home-cobalt: #214eb0;
+  --home-cobalt-hover: #193d8a;
+  --home-ink: #172535;
+  --home-text: #475464;
+  --home-line: #c7cdd5;
+  --home-control-edge: #7c899a;
+  --home-paper: #fff;
+  --home-section: #f5f5f4;
+  --home-selected: #233958;
+  --home-on-photo: #fff;
+  --home-photo-accent: #dce8ff;
+  --site-accent: var(--home-cobalt);
+  --site-ink: var(--home-ink);
+  --site-muted: var(--home-text);
+  --site-border: var(--home-line);
+  --brand-accent: var(--home-cobalt);
+  --brand-ink: var(--home-ink);
+  --web-ink: var(--home-ink);
+}
+
+.site-app:has(.home-refined) .home-refined .photo-hero-backdrop::after {
+  background: linear-gradient(90deg, rgb(17 27 44 / .85), rgb(17 27 44 / .61) 48%, rgb(17 27 44 / .12)),
+    linear-gradient(0deg, var(--home-paper), transparent 28%);
+}
+.site-app:has(.home-refined) .home-refined .photo-hero-copy h1,
+.site-app:has(.home-refined) .home-refined .photo-hero-copy > p,
+.site-app:has(.home-refined) .photo-hero-actions > a:last-child {
+  color: var(--home-on-photo);
+  text-shadow: 0 1px 6px #111b2c8c;
+}
+.site-app:has(.home-refined) .home-refined .photo-hero-copy :is(h1 em, .photo-hero-audience) { color: var(--home-photo-accent); }
+.site-app:has(.home-refined) .photo-hero-scroll-hint { border-color: var(--home-photo-accent); }
+.site-app:has(.home-refined) .photo-hero-scroll-hint > span { background-color: var(--home-photo-accent); }
+
+.site-app:has(.home-refined) .site-header .site-main-action,
+.site-app:has(.home-refined) .photo-hero-actions > button.web-pill,
+.site-app:has(.home-refined) .colleague-actions > a,
+.site-app:has(.home-refined) .click-narrative .narrative-copy > a {
+  background-color: var(--home-cobalt);
+  color: #fff;
+}
+.site-app:has(.home-refined) :is(.site-header .site-main-action, .photo-hero-actions > button.web-pill, .colleague-actions > a, .click-narrative .narrative-copy > a):hover {
+  background-color: var(--home-cobalt-hover);
+  color: #fff;
+}
+.site-app:has(.home-refined) .site-header:not(.is-over-hero) :is(.site-desktop-nav > a, .site-login-link),
+.site-app:has(.home-refined) .site-mobile-nav a { color: var(--home-ink); }
+
+.site-app:has(.home-refined) .home-refined :is(.category-editorial .category-shelf-heading h2, .colleague-heading h2, .web-faq h2, .web-faq summary, .click-narrative .narrative-copy h2, .colleague-person strong) {
+  color: var(--home-ink);
+}
+.site-app:has(.home-refined) .home-refined :is(.category-shelf-heading p, .colleague-bio, .colleague-person > span, .colleague-example-note, .colleague-selector button, .web-faq details p) {
+  color: var(--home-text);
+}
+.site-app:has(.home-refined) .category-editorial .category-editorial-link::after {
+  background: linear-gradient(0deg, rgb(16 23 35 / .75), rgb(16 23 35 / .49));
+}
+.site-app:has(.home-refined) .category-editorial .category-photo-tags span { color: #fff; }
+.site-app:has(.home-refined) .home-refined :is(.category-shelf-paging button, .category-shelf-more > button, .colleague-heading h2 em, .colleague-highlight, .colleague-field, .colleague-selector button[aria-selected="true"], .web-faq summary span) {
+  color: var(--home-cobalt);
+}
+.site-app:has(.home-refined) .colleague-selector button[aria-selected="true"]::after { background-color: var(--home-cobalt); }
+.site-app:has(.home-refined) .category-shelf-more > button { border-color: var(--home-control-edge); }
+.site-app:has(.home-refined) .colleague-profile { background-color: var(--home-section); border-color: var(--home-line); }
+.site-app:has(.home-refined) .colleague-example-badge { background-color: #fff; border-color: var(--home-line); color: var(--home-selected); }
+.site-app:has(.home-refined) .home-refined .web-faq details { border-color: var(--home-line); }
+
+.site-app:has(.home-refined) .home-refined :is(.page-story-container, .narrative-stage) { background-color: var(--home-section); }
+.site-app:has(.home-refined) .home-refined .click-narrative .narrative-copy h2 em { color: var(--home-selected); background-image: none; }
+.site-app:has(.home-refined) .home-refined :is(.narrative-copy > p, .narrative-availability, .flow-illustration-eyebrow, .flow-question-context, .flow-question-meta, .flow-connection-portraits strong, .flow-illustration-subtext, .flow-meeting-conditions, .flow-dialogue-entry > span, .flow-recap-line > span, .flow-recap-scene small, .flow-illustration-navigation > span, .flow-illustration-navigation button, .meeting-substeps button) {
+  color: var(--home-text);
+}
+.site-app:has(.home-refined) .home-refined :is(.flow-illustration, .flow-connection-scene blockquote, .flow-meeting-scene h3, .flow-recap-line p) {
+  color: var(--home-ink);
+}
+.site-app:has(.home-refined) .home-refined :is(.flow-quote-mark, .flow-meeting-duration, .flow-dialogue-entry:nth-of-type(2), .flow-recap-line.is-action > span, .meeting-substeps [aria-current="step"]) {
+  color: var(--home-cobalt);
+}
+.site-app:has(.home-refined) .home-refined .flow-question-underline,
+.site-app:has(.home-refined) .home-refined .meeting-substeps i::after { background-color: var(--home-cobalt); }
+.site-app:has(.home-refined) .home-refined :is(.meeting-substeps i, .flow-connection-thread > span, .flow-meeting-line > span) { background-color: var(--home-control-edge); }
+.site-app:has(.home-refined) .home-refined :is(.flow-illustration-navigation, .flow-connection-thread > i, .flow-recap-line) { border-color: var(--home-line); }
+.site-app:has(.home-refined) .home-refined .narrative-step-cards button {
+  background-color: var(--home-paper);
+  border-color: var(--home-control-edge);
+  color: var(--home-ink);
+}
+.site-app:has(.home-refined) .home-refined .narrative-step-cards button span { color: var(--home-text); }
+.site-app:has(.home-refined) .home-refined .narrative-step-cards button[aria-pressed="true"] {
+  background-color: var(--home-selected);
+  border-color: var(--home-selected);
+  color: #fff;
+}
+.site-app:has(.home-refined) .home-refined .narrative-step-cards button[aria-pressed="true"] span { color: #fff; }
+.site-app:has(.home-refined) .home-refined .category-filter button[aria-pressed="true"] {
+  background-color: var(--home-selected);
+  border-color: var(--home-selected);
+  color: #fff;
+}
+
+.site-app:has(.home-refined):has(.home-refined) .site-footer :is(nav a, nav button, .footer-heading > p, .site-footer-note) { color: var(--home-text); }
+.site-app:has(.home-refined):has(.home-refined) .site-footer :is(nav strong, .site-footer-note strong) { color: var(--home-ink); }
+.site-app:has(.home-refined) :is(a, button, input, summary):focus-visible { outline-color: var(--home-cobalt); }
+.site-app:has(.home-refined) .photo-hero-stage :is(a, button):focus-visible,
+.site-app:has(.home-refined) .category-editorial .category-editorial-link:focus-visible { outline-color: var(--home-on-photo); }
+/* Use the same logo outlines with an accent chosen for each background. */
+.site-app:has(.home-refined) .site-brand-logo {
+  content: url('/brand/link15-wordmark-cobalt.svg');
+}
+.site-app:has(.home-refined) .site-header-home.is-over-hero .site-brand-logo-light {
+  content: url('/brand/link15-wordmark-cobalt-light.svg');
+}
