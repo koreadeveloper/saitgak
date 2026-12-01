@@ -5,9 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "npm run build:web && node scripts/build-shared-server.mjs",
-    "build:web": "tsc -b && vite build",
-    "smoke": "node scripts/smoke-production.mjs",
+    "build": "tsc -b && vite build && node scripts/build-shared-server.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "icons": "node scripts/generate-icons.mjs",

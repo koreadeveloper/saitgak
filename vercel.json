@@ -1,10 +1,5 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm ci --prefix link15_web",
-  "buildCommand": "npm --prefix link15_web run check && npm --prefix link15_web run build:web",
-  "outputDirectory": "link15_web/dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://link15-campus-test.jake337733.chatgpt.site/api/:path*" },
-    { "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

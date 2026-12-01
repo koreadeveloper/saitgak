@@ -1,8 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run check && npm run build:web",
+  "buildCommand": "tsc -b && vite build",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://link15-campus-test.jake337733.chatgpt.site/api/:path*" },
     { "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }
   ]
 }
