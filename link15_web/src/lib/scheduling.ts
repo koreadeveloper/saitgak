@@ -1,7 +1,0 @@
-export function calendarDate(at=Date.now()){const p=new Intl.DateTimeFormat('en',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(at);const value=(type:string)=>p.find(v=>v.type===type)?.value??'';return `${value('year')}-${value('month')}-${value('day')}`}
-export function requestDateLabel(date:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return '';const d=new Date(date+'T12:00:00+09:00');return `${Number(date.slice(5,7))}월 ${Number(date.slice(8,10))}일 (${['일','월','화','수','목','금','토'][d.getUTCDay()]})`}
-export function dateFromDraft(iso?:string,label?:string){if(iso&&/^\d{4}-\d{2}-\d{2}$/.test(iso))return iso;const today=calendarDate(),match=label?.match(/(\d{1,2})월\s*(\d{1,2})일/);if(!match)return today;let year=Number(today.slice(0,4));if(Number(match[1])<Number(today.slice(5,7)))year++;return `${year}-${match[1].padStart(2,'0')}-${match[2].padStart(2,'0')}`}
-export function parseRequestTime(time:string){const m=time.match(/(\d{1,2}):(\d{2})/);let hour=Number(m?.[1]??15);if(time.includes('오후')&&hour<12)hour+=12;if(time.includes('오전')&&hour===12)hour=0;return {hour,minute:Number(m?.[2]??0)}}
-export function requestTimeText(hour:number,minute:number){return `${hour<12?'오전':'오후'} ${hour%12||12}:${String(minute).padStart(2,'0')}`}
-export const customSpotLabel='Link Spot D · 직접 지정'
-export function validSpot(spot:string){return spot.trim().length>=2&&spot!==customSpotLabel}
