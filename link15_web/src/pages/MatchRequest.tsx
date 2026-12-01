@@ -139,10 +139,10 @@ export default function MatchRequest() {
       {error && <p role="alert" className="p-4 text-red-700">{error}</p>}
       <div className="detail-dock">
         <div className="mx-auto max-w-[430px]">
-          <button onClick={send} disabled={!canSend || sending} className="btn-primary">
+          <button onClick={send} disabled={!canSend || sending} className="btn-primary help-request-action">
             {sending ? (
               <>
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-current/40 border-t-current" />
                 요청 전송 중…
               </>
             ) : (

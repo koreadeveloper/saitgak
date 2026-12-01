@@ -26,7 +26,7 @@ export default function PersonProfile() {
     <div className="detail-page flex min-h-dvh flex-col">
       <SubHeader title="프로필" />
       <main className="profile-editorial flex-1">
-        <div className="social-profile-cover" data-tone={person.categories[0]}>
+        <div className="social-profile-cover">
 
 
           <div className="social-cover-message">{person.tags[0]}<br /><span>같이 나눠요.</span></div>
@@ -83,7 +83,7 @@ export default function PersonProfile() {
         <button type="button" className="detail-like" aria-label={liked ? '관심 해제' : '관심 등록'} aria-pressed={liked} onClick={() => toggleSaved(person.id)}>
           <Heart size={23} fill={liked ? 'currentColor' : 'none'} />
         </button>
-        {account && person.isExample !== false ? <Link className="btn-primary" to="/explore">승인된 동료 찾기</Link> : account?.id === person.id ? <Link className="btn-primary" to="/me">내 프로필 수정</Link> : <Link className="btn-primary" to={`/match/request/${person.id}`}>15분 요청하기</Link>}
+        {account && person.isExample !== false ? <Link className="btn-primary" to="/explore">승인된 동료 찾기</Link> : account?.id === person.id ? <Link className="btn-primary" to="/me">내 프로필 수정</Link> : <Link className="btn-primary help-request-action" to={`/match/request/${person.id}`}>15분 요청하기</Link>}
       </div>
     </div>
   )

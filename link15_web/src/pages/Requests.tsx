@@ -15,7 +15,7 @@ export default function Requests() {
     <main className="web-workspace">
       <header className="workspace-page-title"><h1>{recipient ? '받은 요청' : '보낸 요청'}</h1><p>{recipient ? '함께할 시간과 내용을 확인하고 답해주세요.' : '새로운 연결을 기다리는 중이에요.'}</p></header>
       {error && <p role="alert" className="workspace-empty">{error}</p>}
-      {!requests.length && <section className="workspace-empty"><h2>아직 요청이 없어요.</h2><Link className="web-pill mt-4" to="/request">도움 요청하기</Link></section>}
+      {!requests.length && <section className="workspace-empty"><h2>아직 요청이 없어요.</h2><Link className="web-pill mt-4 help-request-action" to="/request">도움 요청하기</Link></section>}
       <div className="request-web-grid">{requests.map((request) => (
         <article className="request-web-card" key={request.id}>
           <small>{request.status === 'pending' ? '수락 대기' : request.status === 'accepted' ? '수락됨' : '거절됨'}</small>

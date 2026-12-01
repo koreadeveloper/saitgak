@@ -84,7 +84,7 @@ export default function Landing() {
             <p className="photo-hero-audience">세종대 학생 전용 · 15분 도움 연결</p>
             <h1 id="journey-title">필요한 도움을,<br /><em>같은 캠퍼스에서.</em></h1>
             <p>궁금한 것을 나누고, 서로의 경험을 빌려보세요.</p>
-            <div className="photo-hero-actions"><button type="button" className="web-pill" aria-haspopup="dialog" aria-controls="category-catalog" onClick={() => openCatalog()}>도움 요청</button><Link to="/explore">동료 먼저 둘러보기</Link></div>
+            <div className="photo-hero-actions"><button type="button" className="web-pill help-request-action" aria-haspopup="dialog" aria-controls="category-catalog" onClick={() => openCatalog()}>도움 요청</button><Link to="/explore">동료 먼저 둘러보기</Link></div>
           </div>
           <div className="photo-hero-scroll-hint" aria-hidden="true"><span/></div>
         </div>

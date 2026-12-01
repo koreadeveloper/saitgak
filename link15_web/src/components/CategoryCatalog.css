@@ -8,7 +8,7 @@
 .category-catalog-search{position:relative;padding:0 32px;margin-bottom:20px}
 .category-catalog-search>svg{position:absolute;top:50%;left:47px;transform:translateY(-50%);color:var(--site-muted);pointer-events:none}
 .category-catalog-search input{width:100%;min-height:48px;border:1px solid var(--site-border);border-radius:7px;background:#fff;padding:12px 15px 12px 44px;font-size:16px;line-height:1.5;outline:none}
-.category-catalog-search input:focus{border-color:var(--brand-accent);box-shadow:0 0 0 3px #9d7eb315}
+.category-catalog-search input:focus{border-color:var(--brand-accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--brand-accent) 10%, transparent)}
 .category-catalog-results{overflow-y:auto;overscroll-behavior:contain;padding:0 32px 28px;min-height:0}
 .category-catalog-results>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;list-style:none;margin:0;padding:0}
 .category-catalog-results>ul>li{border-top:1px solid var(--site-border);min-width:0}

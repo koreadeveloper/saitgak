@@ -30,7 +30,7 @@ export default function Points() {
       <main className="px-5">
         <PageLead label="MY / POINTS" title="활동 포인트 내역">도움 활동의 적립·차감과 보류 내역을 확인하세요.</PageLead>
         <div className="editorial-ledger">
-          <div className="flex items-center gap-2 text-[13px] font-medium text-blue-100">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-white">
             <Wallet size={15} /> 사용 가능한 활동 포인트
           </div>
           <div className="mt-2 text-3xl font-extrabold">
@@ -38,7 +38,7 @@ export default function Points() {
             <span className="ml-1 text-lg">P</span>
           </div>
           {escrow > 0 && (
-            <div className="mt-1 text-[13px] text-blue-200">
+            <div className="mt-1 text-[13px] text-white">
               진행 중 세션 보류 {escrow.toLocaleString()}P
             </div>
           )}
@@ -57,7 +57,7 @@ export default function Points() {
                 </span>
                 <div className="flex-1">
                   <div className="text-[14px] font-semibold">{e.label}</div>
-                  <div className="text-xs text-gray-400">{timeAgo(e.at)}</div>
+                  <div className="text-xs text-gray-600">{timeAgo(e.at)}</div>
                 </div>
                 <span
                   className={`text-[15px] font-bold ${
@@ -72,7 +72,7 @@ export default function Points() {
           })}
         </div>
 
-        <p className="mt-4 text-center text-xs leading-relaxed text-gray-400">
+        <p className="mt-4 text-center text-xs leading-relaxed text-gray-600">
           시연용 가상 활동 포인트예요. 실제 충전금이나 출금 가능한 금액이 아니에요.
         </p>
       </main>

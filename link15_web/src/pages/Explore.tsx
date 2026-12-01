@@ -46,7 +46,7 @@ export default function Explore({ savedOnly = false }: { savedOnly?: boolean }) 
       {people.length > 0 ? <div className="people-grid">{people.map((person) => <PeopleTile key={person.id} person={person} />)}</div> : (
         <p className="py-8 text-sm text-neutral-600">{savedOnly ? '프로필의 하트를 누르면 여기에 모여요.' : '검색 조건에 맞는 사람이 없어요.'}</p>
       )}
-      <Link className="btn-primary mt-8" to={savedOnly ? '/explore' : category ? '/request?cat=' + category : '/request'}>
+      <Link className={savedOnly ? 'btn-primary mt-8' : 'btn-primary mt-8 help-request-action'} to={savedOnly ? '/explore' : category ? '/request?cat=' + category : '/request'}>
         {savedOnly ? '사람 찾아보기' : '도움 요청하기'} <ArrowRight size={17} />
       </Link>
     </main>

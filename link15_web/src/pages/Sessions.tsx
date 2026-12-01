@@ -37,7 +37,7 @@ export default function Sessions() {
             <span className="booking-ticket-action">예약 열기 <ArrowRight size={17} /></span>
           </Link>
         ))}
-        <Link to="/request" className="detail-link mt-3">새 도움 요청 <ArrowRight size={16} /></Link>
+        <Link to="/request" className="detail-link mt-3 help-request-action">새 도움 요청 <ArrowRight size={16} /></Link>
       </section>
       <ActivityHistory />
       <section id="history" className="magazine-section">
