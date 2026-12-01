@@ -27,16 +27,22 @@ jobs:
       - run: npm run check
       - run: npm run build:web
       - name: Check release credentials
+        id: config
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
         run: |
           if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
-            echo '::error::Owner setup required: see link15_web/docs/DEPLOYMENT.md. No release was attempted.'
-            exit 1
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+            echo '::warning::Owner setup required: see link15_web/docs/DEPLOYMENT.md. No CLI release was attempted.'
+            echo 'CLI deployment was not attempted. The owner must register the release credential and project variables. Existing Vercel Git deployments are independent.' >> "$GITHUB_STEP_SUMMARY"
+            if [ '${{ github.event_name }}' = 'workflow_dispatch' ]; then exit 1; fi
+          else
+            echo 'configured=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Deploy using the team release credential
+        if: steps.config.outputs.configured == 'true'
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
@@ -46,4 +52,5 @@ jobs:
           npx --yes vercel@68.0.0 build --prod --token="$VERCEL_TOKEN"
           npx --yes vercel@68.0.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN"
       - name: Verify the public frontend and account API
+        if: steps.config.outputs.configured == 'true'
         run: npm run smoke -- https://saitgak.vercel.app
