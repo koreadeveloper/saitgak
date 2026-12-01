@@ -4,11 +4,15 @@ on:
     paths:
       - 'link15_web/**'
       - '.github/workflows/link15-web.yml'
+      - '.github/workflows/link15-deploy.yml'
+      - 'vercel.json'
   push:
     branches: [main]
     paths:
       - 'link15_web/**'
       - '.github/workflows/link15-web.yml'
+      - '.github/workflows/link15-deploy.yml'
+      - 'vercel.json'
   workflow_dispatch:
 permissions:
   contents: read
