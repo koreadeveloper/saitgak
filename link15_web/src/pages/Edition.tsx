@@ -24,7 +24,7 @@ export default function Edition() {
           <h2>{edition.title}</h2>
           <p>{edition.intro}</p>
           <blockquote>{edition.prompt}</blockquote>
-          <Link className="btn-primary" to={'/request?cat=' + edition.category}>이 분야로 도움 요청하기 <ArrowRight size={18} /></Link>
+          <Link className="btn-primary help-request-action" to={'/request?cat=' + edition.category}>이 분야로 도움 요청하기 <ArrowRight size={18} /></Link>
         </section>
         <section className="magazine-section">
           <div className="magazine-heading"><h2>함께할 사람들</h2><Link to={'/explore?cat=' + edition.category}>전체 <ArrowRight size={16} /></Link></div>

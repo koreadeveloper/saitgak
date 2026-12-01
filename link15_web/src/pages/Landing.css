@@ -291,9 +291,6 @@
 .photo-person-tags span { padding:5px 8px; border-radius:7px; background:var(--site-subtle); color:var(--site-muted); font-size:14px; }
 .photo-person-card.people-tile>button { width:34px; height:34px; top:12px; right:12px; background:#ffffffed; border-radius:50%; }
 .social-profile-cover { position:relative; isolation:isolate; height:290px; margin-top:25px; overflow:hidden; border-radius:26px 26px 0 0; background:linear-gradient(130deg,var(--brand-accent),#e4e5e9 60%,#e4e5e9); color:white; padding:28px; }
-.social-profile-cover[data-tone=portfolio] { background:linear-gradient(130deg,#5e8498,#9cbbb6 60%,#cedbc8); }
-.social-profile-cover[data-tone=language] { background:linear-gradient(130deg,#b47e94,#d7b7bd 60%,#e6cfc0); }
-.social-profile-cover[data-tone=study] { background:linear-gradient(130deg,#779b8c,#aab7a2 60%,#d4d3b8); }
 .social-cover-label { font-size:14px; letter-spacing:.17em; opacity:.85; }
 .social-cover-message { position:absolute; right:32px; bottom:45px; font-size:36px; font-weight:750; line-height:1.2; letter-spacing:-.05em; }
 .social-cover-message>span { color:#ffffffb0; }
@@ -556,9 +553,6 @@ body { background:var(--site-surface); color:var(--site-ink); }
 .site-app .photo-person-cover[data-tone=language] { background:#c0a3ad; }
 .site-app .photo-person-cover[data-tone=study] { background:#a0b09a; }
 .site-app .social-profile-cover { background:var(--brand-accent); }
-.site-app .social-profile-cover[data-tone=portfolio] { background:#91a9a6; }
-.site-app .social-profile-cover[data-tone=language] { background:#c0a4ae; }
-.site-app .social-profile-cover[data-tone=study] { background:#a1ae99; }
 .story-visual { background:var(--site-subtle); border:1px solid var(--site-border); min-height:530px; border-radius:24px; }
 .story-document { width:80%; padding:26px; background:white; border:1px solid var(--site-border); border-radius:18px; }
 .story-document header { display:flex; justify-content:space-between; border-bottom:1px solid var(--site-border); padding-bottom:18px; }

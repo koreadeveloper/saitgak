@@ -156,7 +156,7 @@ export default function ConnectionStory() {
           <small className="narrative-availability">이용 과정 예시 · AI 요약은 준비 중이에요.</small><div className="narrative-step-cards" aria-label="이용 과정">
             {[{title:'도움 요청',text:'질문과 시간·장소를 정해요.',index:0},{title:'동료와 만남',text:'동료를 선택하고 15분간 이야기해요.',index:1},{title:'AI 요약',text:'피드백과 다음 행동을 확인해요.',index:4}].map((item,index) => <button key={item.title} type="button" aria-pressed={(active === 0 ? 0 : active === 4 ? 2 : 1) === index} onClick={() => goTo(item.index)}><strong>{item.title}</strong><span>{item.text}</span></button>)}
           </div>
-          <Link to={step.path}>{step.action}</Link>
+          <Link to={step.path} className={active === 0 ? 'help-request-action' : undefined}>{step.action}</Link>
         </div>
         <div className="narrative-visual">
           {!reduced && <button className="narrative-playback" type="button" onClick={() => { setAutoPlay(value => !value); if (active === 4 && !autoPlay) goTo(0) }} aria-label={autoPlay ? '이용 과정 자동 재생 일시 정지' : '이용 과정 자동 재생'}>{autoPlay ? <Pause size={13} aria-hidden="true"/> : <Play size={13} aria-hidden="true"/>}<span>{autoPlay ? '일시 정지' : '자동 재생'}</span></button>}
